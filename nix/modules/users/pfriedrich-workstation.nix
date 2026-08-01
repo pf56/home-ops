@@ -15,8 +15,7 @@
       den.aspects.thunar
       den.aspects.utilities-desktop
 
-      den.aspects.kubernetes
-      den.aspects.dotnet
+      den.aspects.development
       den.aspects.fonts
       den.aspects.ai
       (den.aspects.vim { full = true; })

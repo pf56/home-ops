@@ -72,8 +72,15 @@
               shadow = false;
 
               monitor."MP165" = {
-                center = [];
-                end = [ "notifications" "cpu" "ram" "temp" "sysmon" "clock" ];
+                center = [ ];
+                end = [
+                  "notifications"
+                  "cpu"
+                  "ram"
+                  "temp"
+                  "sysmon"
+                  "clock"
+                ];
               };
             };
 
