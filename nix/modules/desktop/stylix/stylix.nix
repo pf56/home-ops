@@ -30,8 +30,8 @@
           image = ./wallpapers/wild.png;
 
           cursor = {
-            name = "Nordic-cursors";
-            package = pkgs.nordic;
+            name = "Nordzy-cursors";
+            package = pkgs.nordzy-cursor-theme;
             size = 24;
           };
 
