@@ -188,6 +188,7 @@ in
           }
 
           chain TAILSCALE-LOCAL {
+            ip meta l4proto { tcp, udp } th dport 53 accept comment "Allow DNS"
             counter drop
           }
 
