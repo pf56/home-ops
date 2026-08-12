@@ -23,16 +23,6 @@ This repository declaratively manages a personal homelab. Prefer changes to the 
 - Secrets are encrypted with SOPS and age. Follow `.sops.yaml` creation rules. Never add plaintext credentials, tokens, private keys, decrypted values, or secret contents to the repository, patches, logs, or responses.
 - If asked to create a commit, use a concise scoped prefix such as `nix:`, `k8s:`, `infra/talos:`, or `build:`.
 
-## Sandbox and Operator Handoff
-
-This session runs inside a nono sandbox. The sandbox enforces filesystem, network, and credential capabilities. Do not bypass it, automatically widen its permissions, or treat it as a command allowlist to work around.
-
-- Do not read, print, copy, or request raw credentials. Approved integrations may receive authentication from the environment, but credential values must remain inaccessible to the agent's work product.
-- Do not use SSH, SCP, or other remote administration to connect to machines. Do not decrypt secrets or perform destructive remote operations such as infrastructure destruction, cluster deletion, or irreversible data cleanup.
-- When an operation is blocked by the sandbox or requires privileged access, stop and report the exact operation, path or host, and error. State clearly that it was not performed.
-- Guide the operator through the manual procedure outside the sandbox. Include prerequisites, a command or procedure using placeholders instead of secrets, expected verification, and rollback or cancellation steps.
-- Do not recommend profile changes or permission allowlisting by default. Only describe a minimal additional read-only capability when the operator explicitly asks for it and the access is non-sensitive.
-
 ## Keeping This Guide Current
 
 Review this file when a change modifies durable repository structure, source-of-truth boundaries, or universal workflows. Update it in the same change only when its general guidance becomes inaccurate or incomplete. Do not add temporary task details or component-specific implementation notes.

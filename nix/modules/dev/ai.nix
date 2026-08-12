@@ -41,14 +41,26 @@
       in
       {
         home.packages = with pkgs; [
-          openspec
-          nono
           kubectl
+          nono
+          openspec
+          skills
         ];
 
         programs.opencode = {
           enable = true;
           enableMcpIntegration = true;
+          context = ''
+            ## Sandbox and Operator Handoff
+
+            This session runs inside a nono sandbox. The sandbox enforces filesystem, network, and credential capabilities. Do not bypass it, automatically widen its permissions, or treat it as a command allowlist to work around.
+
+            - Do not read, print, copy, or request raw credentials. Approved integrations may receive authentication from the environment, but credential values must remain inaccessible to the agent's work product.
+            - Do not use SSH, SCP, or other remote administration to connect to machines. Do not decrypt secrets or perform destructive remote operations such as infrastructure destruction, cluster deletion, or irreversible data cleanup.
+            - When an operation is blocked by the sandbox or requires privileged access, stop and report the exact operation, path or host, and error. State clearly that it was not performed.
+            - Guide the operator through the manual procedure outside the sandbox. Include prerequisites, a command or procedure using placeholders instead of secrets, expected verification, and rollback or cancellation steps.
+            - Do not recommend profile changes or permission allowlisting by default. Only describe a minimal additional read-only capability when the operator explicitly asks for it and the access is non-sensitive.
+          '';
         };
 
         xdg.configFile = {
@@ -131,6 +143,7 @@
                 "$HOME/.aspire"
                 "$HOME/.aspnet"
                 "$HOME/.dotnet"
+                "$HOME/.local/share/dotnet/runfile"
                 "$HOME/.local/share/NuGet"
                 "$HOME/.nuget"
               ];
