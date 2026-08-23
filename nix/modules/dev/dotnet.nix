@@ -9,10 +9,6 @@
           jetbrains-toolbox
           omnisharp-roslyn
         ];
-
-        xdg.configFile."environment.d/dotnet.conf".text = ''
-          SSL_CERT_DIR=/etc/ssl/certs:/home/pfriedrich/.aspnet/dev-certs/trust
-        '';
       };
   };
 }
