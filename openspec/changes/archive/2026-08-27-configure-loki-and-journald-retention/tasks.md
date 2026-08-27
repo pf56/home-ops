@@ -19,6 +19,6 @@
 ## 4. Clean up historical data safely
 
 - [x] 4.1 Inventory current Loki label selectors and, where available, take a filesystem backup or snapshot of `/var/lib/loki` before destructive cleanup.
-- [ ] 4.2 Run the one-time journald vacuum for entries older than seven days and verify the resulting journal usage.
+- [x] 4.2 Run the one-time journald vacuum for entries older than seven days and verify the resulting journal usage.
 - [x] 4.3 Submit reviewed Loki deletion requests for restic data older than seven days, democratic-csi and Loki self-logs older than three days, and remaining enumerated streams older than 30 days.
-- [ ] 4.4 Wait through the Loki deletion cancellation and compaction delays, then verify that old data is gone, recent data remains queryable, and `/var/lib/loki` usage decreases.
+- [x] 4.4 Wait through the Loki deletion cancellation and compaction delays, then verify that old data is gone, recent data remains queryable, and `/var/lib/loki` usage decreases.
