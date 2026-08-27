@@ -1,20 +1,20 @@
 ## 1. Image and backup preparation
 
-- [ ] 1.1 Verify the upstream rootless TriliumNext image repository and a current stable, multi-architecture release tag; record the pinned reference in the chart values without using `latest`.
-- [ ] 1.2 Create the Trilium restic configuration in Infisical and provision the namespace-local Infisical universal-auth credentials through the existing secure operator workflow; do not add credentials to the repository.
+- [x] 1.1 Verify the official TriliumNext image repository and a current stable, multi-architecture release tag; record the pinned reference in the chart values without using `latest`.
+- [x] 1.2 Create the Trilium restic configuration in Infisical and provision the namespace-local Infisical universal-auth credentials through the existing secure operator workflow; do not add credentials to the repository.
 
 ## 2. GitOps application chart
 
-- [ ] 2.1 Create the `kubernetes/apps/trilium/` local Helm chart and Argo CD discovery configuration for a dedicated `trilium` namespace.
-- [ ] 2.2 Add a single-replica rootless TriliumNext StatefulSet and Service with a 20 Gi Longhorn `ReadWriteOnce` claim, its full data-directory mount, health probes, and trusted-reverse-proxy configuration.
-- [ ] 2.3 Add a `trilium` CNAME for the Cilium Gateway to `nix/modules/services/nameserver/internal.paulfriedrich.me.zone`, the Nix-managed zone served by the router's nameserver role.
-- [ ] 2.4 Add an HTTPS Cilium Gateway `HTTPRoute` for `trilium.internal.paulfriedrich.me` with the Trilium service as its only backend.
-- [ ] 2.5 Add the Infisical restic-secret resources and a daily Longhorn-snapshot VolSync `ReplicationSource` with the established retention policy and rootless mover security context.
+- [x] 2.1 Create the `kubernetes/apps/trilium/` local Helm chart and Argo CD discovery configuration for a dedicated `trilium` namespace.
+- [x] 2.2 Add a single-replica TriliumNext StatefulSet and Service with a 20 Gi Longhorn `ReadWriteOnce` claim, its full data-directory mount, health probes, and trusted-reverse-proxy configuration.
+- [x] 2.3 Add a `trilium` CNAME for the Cilium Gateway to `nix/modules/services/nameserver/internal.paulfriedrich.me.zone`, the Nix-managed zone served by the router's nameserver role.
+- [x] 2.4 Add an HTTPS Cilium Gateway `HTTPRoute` for `trilium.internal.paulfriedrich.me` with the Trilium service as its only backend.
+- [x] 2.5 Add the Infisical restic-secret resources and a daily Longhorn-snapshot VolSync `ReplicationSource` with the established retention policy and UID/GID `1000` mover security context.
 
 ## 3. Declarative validation
 
-- [ ] 3.1 Render and lint the Trilium Helm chart, verifying the StatefulSet has one replica, a 20 Gi Longhorn RWO volume, no public route, no external-auth configuration, and the expected Cilium `HTTPRoute`; evaluate the router Nix configuration to validate the internal DNS CNAME.
-- [ ] 3.2 Validate the completed OpenSpec change with `openspec validate add-trilium-notes --strict`.
+- [x] 3.1 Render and lint the Trilium Helm chart, verifying the StatefulSet has one replica, a 20 Gi Longhorn RWO volume, no public route, no external-auth configuration, and the expected Cilium `HTTPRoute`; evaluate the router Nix configuration to validate the internal DNS CNAME.
+- [x] 3.2 Validate the completed OpenSpec change with `openspec validate add-trilium-notes --strict`.
 
 ## 4. Deployment and recovery verification
 

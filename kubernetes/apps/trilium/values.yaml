@@ -1,0 +1,3 @@
+image:
+  name: docker.io/triliumnext/trilium
+  tag: v0.105.0

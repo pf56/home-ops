@@ -1,0 +1,39 @@
+---
+apiVersion: secrets.infisical.com/v1beta1
+kind: InfisicalAuth
+metadata:
+  name: infisical-auth
+spec:
+  infisicalConnectionRef:
+    name: infisical-connection
+    namespace: infisical-operator-system
+  method: universal
+  universal:
+    clientIdRef:
+      name: infisical-credentials
+      namespace: trilium
+      key: clientId
+    clientSecretRef:
+      name: infisical-credentials
+      namespace: trilium
+      key: clientSecret
+---
+apiVersion: secrets.infisical.com/v1beta1
+kind: InfisicalStaticSecret
+metadata:
+  name: infisical-restic-config
+spec:
+  infisicalAuthRef:
+    name: infisical-auth
+    namespace: trilium
+  syncOptions:
+    refreshInterval: 60s
+  sources:
+    - projectSlug: trilium-xtx1
+      environmentSlug: dev
+      secretPath: /restic
+  targets:
+    - name: restic-config
+      namespace: trilium
+      kind: Secret
+      creationPolicy: Owner

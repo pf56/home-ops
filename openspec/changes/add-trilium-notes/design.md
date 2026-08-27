@@ -7,7 +7,7 @@ TriliumNext stores its SQLite database, attachments, revisions, configuration, a
 ## Goals / Non-Goals
 
 **Goals:**
-- Deploy one rootless TriliumNext server with persistent data and health probes.
+- Deploy one TriliumNext server with persistent data and health probes.
 - Restrict the application to the internal HTTPS hostname.
 - Reuse Longhorn, Cilium Gateway API, VolSync, restic, and Infisical patterns already used by applications in this repository.
 - Preserve TriliumNext's local credentials and built-in backup behavior.
@@ -26,11 +26,11 @@ Create `kubernetes/apps/trilium/` as a local Helm chart with `config.json`. The 
 
 This follows every existing application chart and keeps the deployment manifests, the pinned image version, and the backup configuration in the repository. Using the official upstream Helm chart was considered, but it introduces the bjw-s common chart dependency and does not match this repository's self-contained chart convention.
 
-### Rootless, version-pinned TriliumNext image
+### Version-pinned official TriliumNext image
 
-Use the upstream rootless container variant with an explicit stable release tag. Run the container and backup mover as the image's unprivileged UID/GID and mount the data volume at the rootless image's data-directory path.
+Use the official multi-architecture `triliumnext/trilium:v0.105.0` image. It starts as root to set the data directory ownership, then runs Trilium as UID/GID `1000`; mount the data volume at `/home/node/trilium-data` and run the backup mover as UID/GID `1000`.
 
-The regular TriliumNext image starts as root to repair directory ownership. It is compatible with the namespace's baseline pod-security policy, but the rootless variant avoids that startup privilege and needs no ownership-changing init container. The exact image repository and release-tag format will be verified against the upstream registry before it is added to `values.yaml`, because upstream rootless-image documentation currently uses inconsistent repository names.
+The upstream rootless Dockerfile uses UID/GID `1001`, but upstream does not publish a versioned rootless image for the current stable release. Its documented `triliumnext/notes:rootless` reference is not part of the production release workflow and cannot meet the pinned-release requirement. Using the supported root-startup image avoids maintaining a custom image while remaining compatible with the namespace's baseline pod-security policy.
 
 ### Single StatefulSet with Longhorn storage
 
@@ -42,7 +42,7 @@ A Deployment and shared or `ReadWriteMany` storage were considered and rejected 
 
 Add a `trilium` CNAME to `cilium-gateway` in `nix/modules/services/nameserver/internal.paulfriedrich.me.zone`. The router includes the nameserver role and serves this Nix-managed zone, so the DNS record must be declared there alongside the existing Cilium-routed application records.
 
-Expose only an HTTPS `HTTPRoute` for `trilium.internal.paulfriedrich.me` through the `cilium-gateway` in the `cilium` namespace. Configure TriliumNext to trust the reverse proxy so login and rate-limiting behavior use the forwarded client address.
+Expose only an HTTPS `HTTPRoute` for `trilium.internal.paulfriedrich.me` through the `cilium-gateway` in the `cilium` namespace. Configure TriliumNext to trust the cluster pod CIDR `10.244.0.0/16`, from which Cilium Gateway proxy traffic originates, so login and rate-limiting behavior use the forwarded client address.
 
 Older applications use Traefik Ingress resources, but newer Vaultwarden configuration uses the Cilium Gateway route pattern and is the current repository precedent. No HTTPRoute or Service type will expose the application publicly.
 
@@ -56,11 +56,11 @@ This minimizes secret handling and matches the internal-only requirement. SSO is
 
 Add a daily VolSync `ReplicationSource` for the StatefulSet PVC using Longhorn snapshots and the repository's existing restic retention: seven daily, four weekly, twelve monthly, and one yearly recovery points. Add the matching Infisical resources that materialize the restic configuration secret in the `trilium` namespace.
 
-The backup mover will use the rootless image's UID/GID and `fsGroup` to retain read access to the data. Trilium's built-in daily, weekly, monthly, and pre-upgrade backups remain enabled as an additional local recovery layer; they do not replace the restic copy.
+The backup mover will use Trilium's UID/GID `1000` and `fsGroup` to retain read access to the data. Trilium's built-in daily, weekly, monthly, and pre-upgrade backups remain enabled as an additional local recovery layer; they do not replace the restic copy.
 
 ## Risks / Trade-offs
 
-- [Upstream rootless image naming or tags differ from the documentation] -> Verify the current stable rootless image reference and supported architecture before pinning it; do not use `latest`.
+- [The official image requires root during startup] -> Use the supported, version-pinned image in a baseline pod-security namespace; it drops to UID/GID `1000` before starting Trilium.
 - [A Longhorn snapshot captures unexpected SQLite state] -> Back up the complete data directory and test a restore into an isolated PVC before relying on the backup policy for recovery.
 - [The application becomes unavailable while its sole pod or volume is unavailable] -> This is an accepted SQLite single-writer trade-off; retain off-cluster restic backups and use Longhorn recovery procedures.
 - [Volume growth from attachments and revisions exceeds 20 Gi] -> Monitor PVC use and expand the Longhorn volume before capacity exhaustion.
