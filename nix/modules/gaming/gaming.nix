@@ -18,14 +18,12 @@
           [
             gamemode
             gamescope
-            vintagestory
             heroic
-            vkdevicechooser
             lsfg-vk
             lsfg-vk-ui
             protonplus
-
-            prismlauncher
+            vkdevicechooser
+            wow-recorder-linuxwayland
             wowup-cf
           ]
           ++ (lib.optional (builtins.elem "vfio" config.system.nixos.tags) [ vfio-steam ]);

@@ -14,6 +14,7 @@
     openscad-libs = final.callPackage ../packages/openscad-libs { };
     openscad-round-anything = final.callPackage ../packages/openscad-round-anything { };
     tailscale-cgnat = final.callPackage ../packages/tailscale-cgnat { };
+    wow-recorder-linuxwayland = final.callPackage ../packages/wow-recorder-linuxwayland { };
     yubikey-touch-detector = prev.yubikey-touch-detector.overrideAttrs (old: {
       src = prev.fetchFromGitHub {
         owner = "max-baz";
