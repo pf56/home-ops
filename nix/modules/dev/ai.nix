@@ -13,6 +13,10 @@
             group = "grafana-mcp";
             mode = "0440";
           };
+          "ai/trilium-mcp-token" = {
+            owner = "pfriedrich";
+            mode = "0400";
+          };
           "ai/kubernetes-token" = {
             owner = "pfriedrich";
             mode = "0400";
@@ -46,6 +50,10 @@
           openspec
           skills
         ];
+
+        home.sessionVariables = {
+          TRILIUM_MCP_API_TOKEN = osConfig.sops.secrets."ai/trilium-mcp-token".path;
+        };
 
         programs.opencode = {
           enable = true;
@@ -163,6 +171,11 @@
                 GRAFANA_URL = "https://dashboard.internal.paulfriedrich.me";
                 GRAFANA_SERVICE_ACCOUNT_TOKEN.file = osConfig.sops.secrets."ai/grafana-mcp-token".path;
               };
+            };
+
+            trilium = {
+              url = "https://trilium.internal.paulfriedrich.me/mcp";
+              headers.Authorization = "Bearer {env:TRILIUM_MCP_API_TOKEN}";
             };
           };
         };
