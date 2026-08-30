@@ -19,8 +19,8 @@
       src = prev.fetchFromGitHub {
         owner = "max-baz";
         repo = "yubikey-touch-detector";
-        rev = "c469dcc76cddb0ab5fc401550b5dd6d178fa3336";
-        hash = "sha256-AU7ajLcQ1mlnE3rXR7hGV7RD0N6gt75LMh/4UxXyfvo=";
+        rev = "f3a228bcac547ae4b5755ad97c3a73ef986d313c";
+        hash = "sha256-fBdK0cSGJa9xDnWOsK/Qj5OwnyHkj471oJaCsQjENqw=";
       };
       vendorHash = "sha256-SRLhlR8qFx+cvJtWXfInE6xm/RfV4A/zfZK20esLbro=";
     });
