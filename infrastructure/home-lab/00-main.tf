@@ -144,6 +144,52 @@ resource "proxmox_virtual_environment_vm" "monitoring" {
   }
 }
 
+resource "proxmox_virtual_environment_vm" "forgejo" {
+  name = "forgejo"
+  tags = ["tofu", "nixos"]
+
+  node_name       = var.pve_node_name
+  machine         = "q35"
+  bios            = "ovmf"
+  started         = true
+  stop_on_destroy = true
+
+  cpu {
+    cores = 2
+    type  = "host"
+  }
+
+  memory {
+    dedicated = 2048
+    floating  = 2048
+  }
+
+  efi_disk {
+    datastore_id = var.pve_datastore_id
+    type         = "4m"
+  }
+
+  disk {
+    datastore_id = var.pve_datastore_id
+    interface    = "virtio0"
+    iothread     = true
+    discard      = "on"
+    size         = 32
+  }
+
+  initialization {
+    ip_config {
+      ipv4 {
+        address = "dhcp"
+      }
+    }
+  }
+
+  network_device {
+    bridge = "vmbr0"
+  }
+}
+
 resource "proxmox_virtual_environment_vm" "homeassistant" {
   name = "homeassistant"
   tags = ["tofu"]

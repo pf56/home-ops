@@ -249,6 +249,11 @@ in
                 ip-address = "10.0.60.4";
               }
               {
+                # Forgejo
+                hw-address = "BC:24:11:E0:C9:FD";
+                ip-address = "10.0.60.8";
+              }
+              {
                 # Talos control plane
                 hw-address = "ff:ff:ff:ff:ff:ff";
                 ip-address = "10.0.60.5";

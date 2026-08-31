@@ -195,7 +195,7 @@ in
           chain TAILSCALE-SERVER {
             ip daddr $NAMESERVERS meta l4proto { tcp, udp } th dport 53 accept comment "Allow DNS"
             ip daddr 172.16.61.0/24 tcp dport { 80, 443 } accept comment "Allow Cilium LB"
-            ip daddr 10.0.60.8 accept comment "Allow Git"
+            ip daddr 10.0.60.8 tcp dport { 443, 2222 } accept comment "Allow Forgejo"
             ip daddr $MONITORING tcp dport 3100 accept comment "Allow Alloy export"
             ip daddr $MONITORING tcp dport 9090 accept comment "Allow Prometheus export"
             counter drop
@@ -242,6 +242,7 @@ in
             ip daddr 10.0.60.3 accept comment "Allow TrueNAS"
             ip daddr $MONITORING accept comment "Allow Monitoring"
             ip daddr $INFISICAL accept comment "Allow Infisical"
+            ip daddr 10.0.60.8 tcp dport { 443, 2222 } accept comment "Allow Forgejo"
 
             ip daddr 10.0.60.5 tcp dport 6443 accept comment "Allow Kubernetes API"
             ip daddr $TALOS_NODES tcp dport 50000 accept comment "Allow Talos control plane"

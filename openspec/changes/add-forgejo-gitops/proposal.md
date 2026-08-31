@@ -8,7 +8,7 @@
 - Expose the Forgejo web interface only on the internal network and Tailscale, and serve Git over Forgejo SSH on TCP port 2222 while preserving administrative OpenSSH on TCP port 22.
 - Configure private-by-default Forgejo repositories without LFS or Forgejo Actions.
 - Back up Forgejo service state and Git repositories with the established Restic backup pattern.
-- Migrate `home-ops` history and Argo CD Git sources from SourceHut to Forgejo using a shared write-capable SSH deploy key for Argo CD and Argo CD Image Updater.
+- Migrate `home-ops` history and Argo CD Git sources from SourceHut to Forgejo using a manually managed shared write-capable SSH deploy key for Argo CD and Argo CD Image Updater.
 - Retain GitHub as the sole disaster-recovery mirror and retire the SourceHut repository after a verified cutover.
 
 ## Capabilities

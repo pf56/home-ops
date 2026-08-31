@@ -1,6 +1,6 @@
 spec:
   source:
-    repoURL: https://git.sr.ht/~pfriedrich/home-ops
+    repoURL: ssh://forgejo@git.internal.paulfriedrich.me:2222/pfriedrich/home-ops.git
     targetRevision: HEAD
   destination:
     server: https://kubernetes.default.svc

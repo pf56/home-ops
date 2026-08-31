@@ -8,9 +8,7 @@ argo-cd:
 
     ssh:
       knownHosts: |
-        git.sr.ht ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDZ+l/lvYmaeOAPeijHL8d4794Am0MOvmXPyvHTtrqvgmvCJB8pen/qkQX2S1fgl9VkMGSNxbp7NF7HmKgs5ajTGV9mB5A5zq+161lcp5+f1qmn3Dp1MWKp/AzejWXKW+dwPBd3kkudDBA1fa3uK6g1gK5nLw3qcuv/V4emX9zv3P2ZNlq9XRvBxGY2KzaCyCXVkL48RVTTJJnYbVdRuq8/jQkDRA8lHvGvKI+jqnljmZi2aIrK9OGT2gkCtfyTw2GvNDV6aZ0bEza7nDLU/I+xmByAOO79R1Uk4EYCvSc1WXDZqhiuO2sZRmVxa0pQSBDn1DB3rpvqPYW+UvKB3SOz
-        git.sr.ht ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBCj6y+cJlqK3BHZRLZuM+KP2zGPrh4H66DacfliU1E2DHAd1GGwF4g1jwu3L8gOZUTIvUptqWTkmglpYhFp4Iy4=
-        git.sr.ht ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMZvRd4EtM7R+IHVMWmDkVU3VLQTSwQDSAvW0t2Tkj60
+        [git.internal.paulfriedrich.me]:2222 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC+k2JfSw50NSVXo4pCZA5QjTq0Y5nGPTl4BFGsywP5g1oNLU/iGAU8pg0vhxdDU7V8rMcmg/oqTyIOV0Pwxyh76K3QMoSax3nBPjWNMhNZlcnk/TdcCepfwfxuIdwRKBu5/+J2rDGZ7qe+om8aQbB1Yb0pkrkmVZSmYQcfvJF6nlYhkWlsvWeO8xkwDWERBffS5W3oBPShjMjPs0j4y9u5WuuKcag1kU7Igd/lRV2Qq9ndo8ZZvoLy6uHBROzc7oH6riTpJfVineQBjsMsYU3U0snEMK6V/HLS154SxCVMD5lhYufCmXAJw/UknhAHBaFYWWrl15sR5UlA2GX4AFdccwfciwPpX8QQJUNnZrFOLttV2r+N4E7Np0sq42c8apdXHyfe1oaIviHTKgOgRvo1Pae99Ash2AesHZjE1TLv8POKY+7wJ3wMjNm7w8j76vZUBkuUnvRG8YmI+ajKgyayq+WF8JALApZZnYR+zWHTeGZ1R3CDbSLCtyly6+/5uiTBJw5rf1zVQ0BlKOfUkOgMUbzTJIhpr2jkNlCUPlvpSgOkVtS6MXqHENfB09Jrx7fVhVfNKukHBrKynoldTPIrMvvd7RIlunBzUy+2Nv9y+daG8M/ZF6GC2TRH24RWcwEJWxNYFl7m94FeLEac47PmOUFoGhBjzP8alUSDLSsy2w==
 
   notifications:
     argocdUrl: https://argocd.internal.paulfriedrich.me

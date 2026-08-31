@@ -5,7 +5,9 @@ metadata:
   namespace: argocd
 spec:
   writeBackConfig:
-    method: "git"
+    method: "git:repocreds"
+    gitConfig:
+      branch: "main"
   applicationRefs:
     - namePattern: "argocd-image-updater"
       useAnnotations: false

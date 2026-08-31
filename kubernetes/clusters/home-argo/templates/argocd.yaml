@@ -13,5 +13,5 @@ spec:
     helm:
       releaseName: argocd
     path: kubernetes/clusters/home-argo
-    repoURL: git@git.sr.ht:~pfriedrich/home-ops
+    repoURL: ssh://forgejo@git.internal.paulfriedrich.me:2222/pfriedrich/home-ops.git
     targetRevision: main

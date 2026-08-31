@@ -8,13 +8,13 @@ spec:
   project: default
   source:
     path: kubernetes/infrastructure/root
-    repoURL: git@git.sr.ht:~pfriedrich/home-ops
+    repoURL: ssh://forgejo@git.internal.paulfriedrich.me:2222/pfriedrich/home-ops.git
     targetRevision: main
     helm:
       values: |
         spec:
           source:
-            repoURL: git@git.sr.ht:~pfriedrich/home-ops
+            repoURL: ssh://forgejo@git.internal.paulfriedrich.me:2222/pfriedrich/home-ops.git
             targetRevision: main
           destination:
             server: https://kubernetes.default.svc

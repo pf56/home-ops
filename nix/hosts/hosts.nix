@@ -41,6 +41,13 @@ in
     users.pfriedrich = { };
   };
 
+  den.hosts.x86_64-linux.forgejo = {
+    instantiate = nixosStable;
+    home-manager.module = homeManagerStable;
+    role = "server";
+    users.pfriedrich = { };
+  };
+
   den.hosts.x86_64-linux.pangolin = {
     instantiate = nixosStable;
     home-manager.module = homeManagerStable;

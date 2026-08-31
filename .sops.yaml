@@ -7,6 +7,7 @@ keys:
   - &router age1l0q0y5e7exct4esytcqwj24qthnspnd2zhk3m3gr4ffhr8nsh96qk7ut79
   - &infisical age1pp5aldst4qcc4s0tqwrz9t7gs3uuask97vj78ea4pzlewtjqry6qchs765
   - &pangolin age1jnzv3fydjejnktpz0epqr86ftu5w53t4dmjdmdwl696kqwpttses4rsmwx
+  - &forgejo age15c433xjknh7rh3wa4u5gpce5vvrgztt59fhlfgqs20q7ary9hdtspl50v0
 creation_rules:
   - path_regex: secrets/e595\.yaml$
     key_groups:
@@ -43,6 +44,11 @@ creation_rules:
       - age:
         - *pfriedrich
         - *pangolin
+  - path_regex: nix/secrets/forgejo\.yaml$
+    key_groups:
+      - age:
+        - *pfriedrich
+        - *forgejo
   - path_regex: kubernetes/talos/talsecret.sops.yaml
     key_groups:
       - age:

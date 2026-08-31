@@ -35,13 +35,13 @@ SQLite is adequate for a small internal forge and keeps the VM independent of a 
 
 ### Forgejo owns Git SSH on TCP 2222
 
-Configure Forgejo's built-in SSH server to listen on TCP 2222 and advertise that same port in clone URLs. Keep the inherited OpenSSH service on TCP 22 for administration. Allow Forgejo HTTPS and TCP 2222 only over the server VLAN and Tailscale paths allowed by the router and host firewalls.
+Configure Forgejo's built-in SSH server to listen on TCP 2222 and advertise that same port in clone URLs. Keep the inherited OpenSSH service on TCP 22 for administration. Allow Forgejo HTTPS and TCP 2222 through the host firewall, while the router permits those ports from the office network and Tailscale.
 
 Serving Forgejo SSH on 22 would conflict with administrative OpenSSH. Integrating Forgejo keys into OpenSSH was considered, but it adds authorization-hook complexity without providing value for the selected topology.
 
-### One encrypted Argo repository credential
+### One manually managed Argo repository credential
 
-Create one write-capable Forgejo deploy key for `home-ops`. Store its private material in the existing secret-management system and materialize it as the Argo CD repository credential, with the Forgejo port-2222 host key in Argo CD known-host configuration. Configure Argo CD Image Updater to use that same credential material for Git write-back; validate the exact credential-reference mechanism against the pinned Image Updater version.
+Create one write-capable Forgejo deploy key for `home-ops`. An operator creates the matching Argo CD repository credential outside this repository, with the Forgejo port-2222 host key in Argo CD known-host configuration. Configure Argo CD Image Updater to use the matching Argo CD repository credential for Git write-back; validate the exact credential-reference mechanism against the pinned Image Updater version.
 
 This intentionally accepts a shared identity because both workloads administer the same GitOps repository. Separate read and write keys were rejected as unnecessary operational complexity for the stated scope. The key is repository-scoped rather than an account-wide user key.
 
@@ -53,18 +53,18 @@ Keep SourceHut intact until Forgejo cloning, Argo synchronization, Image Updater
 
 ## Risks / Trade-offs
 
-- **[A shared Argo key can write `home-ops`]** -> Restrict it to a single private repository, store it only in the approved secret system, and avoid reuse by human users or other repositories.
+- **[A shared Argo key can write `home-ops`]** -> Restrict it to a single private repository, create it only in Argo CD, and avoid reuse by human users or other repositories.
 - **[Argo switches sources before a usable Forgejo revision exists]** -> Seed credentials and mirror the transition revision before changing the live Application source; retain SourceHut until validation is complete.
 - **[The Forgejo VM is unavailable]** -> Restore Forgejo from Restic-hosted dumps or recover Git history from GitHub; preserve a local checkout for emergency bootstrap.
 - **[GitHub mirror lags]** -> Verify the GitHub remote contains the same required refs before SourceHut deletion and document its maintenance procedure.
 - **[Port-2222 SSH host verification differs from port 22]** -> Record the bracketed `host:port` Forgejo host-key entry in Argo CD and validate clone URLs from a client before cutover.
-- **[Internal-only exposure is bypassed by broad firewall rules]** -> Explicitly scope host and router firewall policy to the server network and Tailscale, then test that no WAN route is configured.
+- **[Internal-only exposure is bypassed by broad firewall rules]** -> Scope router firewall policy to the office network and Tailscale, then test that no WAN route is configured.
 
 ## Migration Plan
 
 1. Add the declarative VM, host, network reservation, Forgejo service, SSH endpoint, and backup configuration. Validate Nix, OpenTofu, and rendered service configuration before applying it.
 2. An operator provisions the VM, creates the Forgejo administrative owner and private `home-ops` repository, and installs the repository-scoped deploy key. Credentials remain outside the repository.
-3. Add and synchronize the secret-backed Argo CD repository credential and Forgejo SSH known host while SourceHut remains the active source. Confirm Argo CD and Image Updater can authenticate to Forgejo without switching applications.
+3. Create and synchronize the manually managed Argo CD repository credential and Forgejo SSH known host while SourceHut remains the active source. Confirm Argo CD and Image Updater can authenticate to Forgejo without switching applications.
 4. Mirror all Git refs to Forgejo, push the source-transition revision to both SourceHut and Forgejo, and synchronize Argo CD. Confirm self-management, root ApplicationSets, and generated applications are healthy.
 5. Trigger or wait for an Image Updater update and verify the shared identity commits to Forgejo. Verify a current Forgejo dump can be recovered according to the documented procedure and that GitHub contains the complete `home-ops` mirror.
 6. Set Forgejo as the primary local remote, retain GitHub as the sole mirror, and delete SourceHut only after all validations pass.

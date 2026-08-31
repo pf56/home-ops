@@ -34,7 +34,7 @@ The system SHALL create retained backups sufficient to restore Forgejo repositor
 - **THEN** the complete Git history remains available from the GitHub mirror for recovery
 
 ### Requirement: Argo CD Forgejo access
-Argo CD and Argo CD Image Updater SHALL use one shared SSH identity with read and write access limited to the private Forgejo `home-ops` repository. Argo CD SHALL trust the Forgejo SSH host key for the port-2222 endpoint and use Forgejo as the source for GitOps reconciliation and image-update write-back.
+Argo CD and Argo CD Image Updater SHALL use one manually managed shared SSH identity with read and write access limited to the private Forgejo `home-ops` repository. Argo CD SHALL trust the Forgejo SSH host key for the port-2222 endpoint and use Forgejo as the source for GitOps reconciliation and image-update write-back.
 
 #### Scenario: Argo CD reconciles the repository
 - **WHEN** Argo CD refreshes its self-managing, root, or generated applications
