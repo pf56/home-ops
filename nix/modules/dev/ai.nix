@@ -51,10 +51,6 @@
           skills
         ];
 
-        home.sessionVariables = {
-          TRILIUM_MCP_API_TOKEN = osConfig.sops.secrets."ai/trilium-mcp-token".path;
-        };
-
         programs.opencode = {
           enable = true;
           enableMcpIntegration = true;
@@ -118,7 +114,10 @@
               ];
             };
             network = {
-              credentials = [ "kubernetes" ];
+              credentials = [
+                "kubernetes"
+                "trilium"
+              ];
               custom_credentials.kubernetes = {
                 upstream = "https://kube.internal.paulfriedrich.me:6443";
                 credential_key = "file://${osConfig.sops.secrets."ai/kubernetes-token".path}";
@@ -133,6 +132,19 @@
                 ];
                 # The cluster CA is supervisor-only and is not a sandbox filesystem grant.
                 tls_ca = osConfig.sops.secrets."ai/kubernetes-ca".path;
+              };
+              custom_credentials.trilium = {
+                upstream = "https://trilium.internal.paulfriedrich.me";
+                credential_key = "file://${osConfig.sops.secrets."ai/trilium-mcp-token".path}";
+                env_var = "TRILIUM_MCP_API_TOKEN";
+                inject_header = "Authorization";
+                credential_format = "Bearer {}";
+                endpoint_rules = [
+                  {
+                    method = "*";
+                    path = "/mcp";
+                  }
+                ];
               };
             };
             environment.set_vars.KUBECONFIG = "$HOME/.config/kubernetes/opencode-kubeconfig";
