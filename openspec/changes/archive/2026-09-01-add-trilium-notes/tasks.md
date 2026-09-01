@@ -18,6 +18,6 @@
 
 ## 4. Deployment and recovery verification
 
-- [ ] 4.1 Apply the router configuration, then after GitOps sync verify the Trilium pod is healthy and `https://trilium.internal.paulfriedrich.me` resolves to the Cilium Gateway and opens the native Trilium setup or login screen from the internal network.
-- [ ] 4.2 Complete the initial native Trilium account setup and optionally enroll TOTP without storing user credentials in Git.
-- [ ] 4.3 Verify the first VolSync/restic backup completes and perform a restore test into an isolated PVC or namespace; retain the production PVC and backup repository during rollback.
+- [x] 4.1 Apply the router configuration, then after GitOps sync verify the Trilium pod is healthy and `https://trilium.internal.paulfriedrich.me` resolves to the Cilium Gateway and opens the native Trilium setup or login screen from the internal network.
+- [x] 4.2 Complete the initial native Trilium account setup and optionally enroll TOTP without storing user credentials in Git.
+- [x] 4.3 Verify the first VolSync/restic backup completes and perform a restore test into an isolated PVC or namespace; retain the production PVC and backup repository during rollback.
