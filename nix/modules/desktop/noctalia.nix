@@ -163,7 +163,7 @@
               cpu.show_label = false;
               ram.show_label = false;
               sysmon = {
-                show_label = false;
+                show_value = false;
                 stat = "disk_pct";
               };
               temp.show_label = false;
