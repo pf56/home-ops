@@ -17,11 +17,56 @@ spec:
       namespace: raid-replay
       key: clientSecret
 ---
-{{- range $name, $path := .Values.infisical.secretPaths }}
 apiVersion: secrets.infisical.com/v1beta1
 kind: InfisicalStaticSecret
 metadata:
-  name: infisical-raid-replay-{{ kebabcase $name }}
+  name: infisical-raid-replay-application
+spec:
+  infisicalAuthRef:
+    name: infisical-auth
+    namespace: {{ .Release.Namespace }}
+  syncOptions:
+    refreshInterval: 60s
+  sources:
+    - projectSlug: {{ .Values.infisical.projectSlug }}
+      environmentSlug: {{ .Values.infisical.environmentSlug }}
+      secretPath: /raid-replay/application
+  targets:
+    - name: raid-replay-application
+      namespace: {{ .Release.Namespace }}
+      kind: Secret
+      creationPolicy: Owner
+---
+apiVersion: secrets.infisical.com/v1beta1
+kind: InfisicalStaticSecret
+metadata:
+  name: infisical-raid-replay-battle-net
+spec:
+  infisicalAuthRef:
+    name: infisical-auth
+    namespace: {{ .Release.Namespace }}
+  syncOptions:
+    refreshInterval: 60s
+  sources:
+    - projectSlug: {{ .Values.infisical.projectSlug }}
+      environmentSlug: {{ .Values.infisical.environmentSlug }}
+      secretPath: /raid-replay/battle-net
+  targets:
+    - name: raid-replay-battle-net
+      namespace: {{ .Release.Namespace }}
+      kind: Secret
+      creationPolicy: Owner
+      template:
+        engineVersion: v1
+        data:
+          BattleNet__ClientId: '{{ `{{ (index . "client-id").Value }}` }}'
+          BattleNet__ClientSecret: '{{ `{{ (index . "client-secret").Value }}` }}'
+          BattleNet__Region: '{{ `{{ .region.Value }}` }}'
+---
+apiVersion: secrets.infisical.com/v1beta1
+kind: InfisicalStaticSecret
+metadata:
+  name: infisical-raid-replay-warcraft-logs
 spec:
   infisicalAuthRef:
     name: infisical-auth
@@ -31,11 +76,42 @@ spec:
   sources:
     - projectSlug: {{ $.Values.infisical.projectSlug }}
       environmentSlug: {{ $.Values.infisical.environmentSlug }}
-      secretPath: {{ $path }}
+      secretPath: /raid-replay/warcraft-logs
   targets:
-    - name: raid-replay-{{ kebabcase $name }}
+    - name: raid-replay-warcraft-logs
       namespace: {{ $.Release.Namespace }}
       kind: Secret
       creationPolicy: Owner
+      template:
+        engineVersion: v1
+        data:
+          WarcraftLogs__ClientId: '{{ `{{ (index . "client-id").Value }}` }}'
+          WarcraftLogs__ClientSecret: '{{ `{{ (index . "client-secret").Value }}` }}'
 ---
-{{- end }}
+apiVersion: secrets.infisical.com/v1beta1
+kind: InfisicalStaticSecret
+metadata:
+  name: infisical-raid-replay-object-storage
+spec:
+  infisicalAuthRef:
+    name: infisical-auth
+    namespace: {{ .Release.Namespace }}
+  syncOptions:
+    refreshInterval: 60s
+  sources:
+    - projectSlug: {{ .Values.infisical.projectSlug }}
+      environmentSlug: {{ .Values.infisical.environmentSlug }}
+      secretPath: /raid-replay/object-storage
+  targets:
+    - name: raid-replay-object-storage
+      namespace: {{ .Release.Namespace }}
+      kind: Secret
+      creationPolicy: Owner
+      template:
+        engineVersion: v1
+        data:
+          ObjectStorage__Endpoint: '{{ `{{ .endpoint.Value }}` }}'
+          ObjectStorage__Region: '{{ `{{ .region.Value }}` }}'
+          ObjectStorage__Bucket: '{{ `{{ .bucket.Value }}` }}'
+          ObjectStorage__AccessKey: '{{ `{{ (index . "access-key").Value }}` }}'
+          ObjectStorage__SecretKey: '{{ `{{ (index . "secret-key").Value }}` }}'

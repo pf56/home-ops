@@ -32,8 +32,6 @@ spec:
             - secretRef:
                 name: raid-replay-application
             - secretRef:
-                name: raid-replay-battle-net
-            - secretRef:
                 name: raid-replay-warcraft-logs
             - secretRef:
                 name: raid-replay-object-storage

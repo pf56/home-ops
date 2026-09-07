@@ -26,11 +26,6 @@ dataProtection:
 infisical:
   projectSlug: raid-replay
   environmentSlug: dev
-  secretPaths:
-    application: /raid-replay/application
-    battleNet: /raid-replay/battle-net
-    warcraftLogs: /raid-replay/warcraft-logs
-    objectStorage: /raid-replay/object-storage
 
 postgresql:
   version: "17"
