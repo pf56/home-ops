@@ -26,7 +26,7 @@ A registry-specific hostname or location was rejected because it would require a
 
 ### Make packages and their quota explicit
 
-Set Forgejo packages enabled and retain `repo.packages` in the default repository units. Enable Forgejo soft quota and set the default owner total to 12 GiB. This reserves approximately half of the 32 GiB VM disk for the operating system, Nix store, repositories, temporary upload data, and a locally generated dump while retaining a useful registry capacity for the small internal deployment scope.
+Set Forgejo packages enabled and rely on Forgejo's default repository units, which include `repo.packages` for new repositories. Enable Forgejo soft quota and set the default owner total to 12 GiB. This reserves approximately half of the 32 GiB VM disk for the operating system, Nix store, repositories, temporary upload data, and a locally generated dump while retaining a useful registry capacity for the small internal deployment scope.
 
 The quota governs all Forgejo-managed data for an owner, not only container blobs. This is intentional: repository, package, and attachment growth share the same finite VM disk. Package-specific limits and an unlimited registry were rejected because they leave another owner-controlled data class able to exhaust the disk. Forgejo quotas are soft, so a started upload can exceed its threshold; quota is a guardrail rather than absolute disk reservation.
 

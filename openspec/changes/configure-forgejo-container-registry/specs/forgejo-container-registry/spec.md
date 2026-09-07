@@ -5,7 +5,7 @@ Provide a private, recoverable OCI container registry through the existing inter
 ## ADDED Requirements
 
 ### Requirement: Internal OCI registry availability
-The system SHALL expose Forgejo's OCI-compatible container registry through `https://git.internal.paulfriedrich.me`, including the fixed `/v2` endpoint. The registry SHALL be explicitly enabled and the Packages repository unit SHALL be available for newly created repositories. The system SHALL accept an individual image upload request up to 512 MiB through the HTTPS proxy.
+The system SHALL expose Forgejo's OCI-compatible container registry through `https://git.internal.paulfriedrich.me`, including the fixed `/v2` endpoint. The registry SHALL be explicitly enabled and Forgejo's default Packages repository unit SHALL remain available for newly created repositories. The system SHALL accept an individual image upload request up to 512 MiB through the HTTPS proxy.
 
 #### Scenario: Authenticated client publishes an image
 - **WHEN** an authenticated client pushes an OCI image with an upload request no larger than 512 MiB to `git.internal.paulfriedrich.me/<owner>/<image>:<tag>`

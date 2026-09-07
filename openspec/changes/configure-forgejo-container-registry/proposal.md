@@ -4,7 +4,7 @@ Forgejo's package registry is enabled by default, but the current declaration re
 
 ## What Changes
 
-- Explicitly enable Forgejo packages and the repository Packages unit so the container registry is intentional and remains enabled across upstream default changes.
+- Explicitly enable Forgejo packages while relying on Forgejo's default Packages repository unit for new repositories.
 - Configure Nginx to accept bounded OCI image uploads through Forgejo's existing HTTPS endpoint, including its fixed `/v2` registry path.
 - Configure bounded local package storage for container images and explicitly exclude registry blobs from service backups because images can be rebuilt.
 - Document and validate the least-privilege Forgejo token and Kubernetes image-pull authentication requirements for private images.

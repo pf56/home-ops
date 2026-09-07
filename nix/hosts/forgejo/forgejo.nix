@@ -7,7 +7,12 @@
     ];
 
     nixos =
-      { config, modulesPath, ... }:
+      {
+        config,
+        lib,
+        modulesPath,
+        ...
+      }:
       {
         imports = [
           (modulesPath + "/profiles/qemu-guest.nix")
@@ -59,9 +64,28 @@
               DEFAULT_PRIVATE = "private";
             };
 
+            packages = {
+              ENABLED = true;
+              STORAGE_TYPE = "local";
+            };
+
+            quota = {
+              ENABLED = true;
+            };
+
+            "quota.default".TOTAL = "12 GiB";
+
             actions.ENABLED = false;
           };
         };
+
+        systemd.services.forgejo-dump.serviceConfig.ExecStart = lib.mkForce (
+          "${lib.getExe config.services.forgejo.package} dump --type ${config.services.forgejo.dump.type}"
+          + lib.optionalString (
+            config.services.forgejo.dump.file != null
+          ) " --file ${config.services.forgejo.dump.file}"
+          + " --skip-package-data"
+        );
 
         services.nginx = {
           enable = true;
@@ -75,6 +99,7 @@
             quic = true;
             enableACME = true;
             acmeRoot = null;
+            extraConfig = "client_max_body_size 512m;";
             locations."/".proxyPass = "http://127.0.0.1:3000";
           };
         };
