@@ -1,0 +1,5 @@
+version: "17"
+storage:
+  size: 10Gi
+database: ""
+resources: {}

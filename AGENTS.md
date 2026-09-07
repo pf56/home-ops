@@ -8,7 +8,7 @@ This repository declaratively manages a personal homelab. Prefer changes to the 
 
 - `nix/` defines NixOS and Home Manager configuration through a Nix flake, den, and import-tree. Hosts are declared in `nix/hosts/hosts.nix`; host-specific configuration is under `nix/hosts/<host>/`, and reusable modules are under `nix/modules/`.
 - `infrastructure/` provisions underlying infrastructure with OpenTofu, including the home and remote lab environments.
-- `kubernetes/` contains Talos configuration and GitOps-managed Kubernetes applications. Argo CD is bootstrapped from `kubernetes/clusters/home-argo/`; local Helm charts are under `kubernetes/infrastructure/` and `kubernetes/apps/`.
+- `kubernetes/` contains Talos configuration and GitOps-managed Kubernetes applications. Argo CD is bootstrapped from `kubernetes/clusters/home-argo/`; application and infrastructure charts are under `kubernetes/apps/` and `kubernetes/infrastructure/`, and reusable local Helm charts are under `kubernetes/charts/`.
 - Kubernetes components generally use local Helm charts with `Chart.yaml`, `values.yaml`, optional `templates/`, and `config.json` for Argo CD metadata. Use Kustomize only where the existing layout requires it.
 - `openspec/` contains specifications and change artifacts for planned work.
 

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: postgresql
+description: A constrained CloudNativePG cluster for one application
+type: application
+version: 1.0.0
+appVersion: "1.0"

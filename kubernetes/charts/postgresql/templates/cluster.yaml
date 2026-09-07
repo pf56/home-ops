@@ -1,0 +1,29 @@
+{{- $clusterName := include "postgresql.clusterName" . -}}
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: {{ $clusterName }}
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    k8s.grafana.com/scrape: "true"
+    k8s.grafana.com/metrics.portNumber: "9187"
+    k8s.grafana.com/metrics.path: /metrics
+  labels:
+    app.kubernetes.io/name: postgresql
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  instances: 1
+  imageName: {{ include "postgresql.image" . }}
+  bootstrap:
+    initdb:
+      database: {{ include "postgresql.databaseName" . }}
+      owner: app
+  storage:
+    size: {{ required "storage.size is required" .Values.storage.size }}
+    storageClass: longhorn
+  monitoring:
+    enablePodMonitor: false
+{{- with .Values.resources }}
+  resources:
+{{ toYaml . | nindent 4 }}
+{{- end }}
