@@ -5,7 +5,7 @@ Constrain Raid Replay and its public tunnel to the minimum ingress and egress co
 ## ADDED Requirements
 
 ### Requirement: Web workload network isolation
-The Raid Replay Web workload SHALL accept application traffic only from the Newt tunnel and SHALL allow egress only to cluster DNS, its PostgreSQL Service, FSN1 Object Storage, Warcraft Logs, and the Battle.net OAuth and European profile API endpoints over their required ports.
+The Raid Replay Web workload SHALL accept application traffic only from the Newt tunnel and SHALL allow egress only to cluster DNS, its PostgreSQL Service, `de-s3.storage.bunnycdn.com`, Warcraft Logs, and the Battle.net OAuth and European profile API endpoints over their required ports.
 
 #### Scenario: Web connects to an approved dependency
 - **WHEN** the Web workload resolves and connects to an approved database, object-storage, Warcraft Logs, or Battle.net dependency
@@ -16,11 +16,11 @@ The Raid Replay Web workload SHALL accept application traffic only from the Newt
 - **THEN** the network policy denies the connection
 
 ### Requirement: Worker workload network isolation
-The Raid Replay Worker workload SHALL accept no application ingress and SHALL allow egress only to cluster DNS, its PostgreSQL Service, FSN1 Object Storage, and Warcraft Logs over their required ports.
+The Raid Replay Worker workload SHALL accept no application ingress and SHALL allow egress only to cluster DNS, its PostgreSQL Service, `de-s3.storage.bunnycdn.com`, and Warcraft Logs over their required ports.
 
 #### Scenario: Worker imports a report
 - **WHEN** the Worker processes a Warcraft Logs import
-- **THEN** the network policy permits Worker access to PostgreSQL, `www.warcraftlogs.com`, and FSN1 Object Storage
+- **THEN** the network policy permits Worker access to PostgreSQL, `www.warcraftlogs.com`, and `de-s3.storage.bunnycdn.com`
 
 #### Scenario: Worker contacts a Battle.net endpoint
 - **WHEN** the Worker attempts to connect to a Battle.net endpoint

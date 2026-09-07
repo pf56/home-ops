@@ -7,7 +7,7 @@ See proposal.md for motivation. Raid Replay provides separate .NET Web and Worke
 **Goals:**
 
 - Create a reproducible, digest-pinned GitOps deployment at `https://raid-dev.0x10d.tech`.
-- Provision a private FSN1 S3 bucket with the direct browser upload behavior required by Raid Replay.
+- Provision a private Bunny Storage S3-compatible zone with the direct browser upload behavior required by Raid Replay.
 - Enforce separate least-privilege network policies for Web, Worker, and Newt.
 - Keep credentials outside Git and make release prerequisites explicit.
 
@@ -22,9 +22,11 @@ See proposal.md for motivation. Raid Replay provides separate .NET Web and Worke
 
 ### Use a dedicated OpenTofu root for Object Storage
 
-Create `infrastructure/raid-replay` beside the existing home and remote roots. It uses the existing Infisical pattern to retrieve the Hetzner API token and, where required for S3 API configuration, the bucket credential as ephemeral provider input. The configuration provisions one private FSN1 bucket and manages its CORS and incomplete-multipart lifecycle through Hetzner's supported API surface.
+Create `infrastructure/raid-replay` beside the existing home and remote roots. It uses the existing Infisical pattern to retrieve the Bunny account API key as an ephemeral provider input and creates one `type = "S3"` Bunny Storage zone in Frankfurt. S3 compatibility can only be selected when the zone is created, so changing it requires replacement. The zone is protected from accidental destruction after creation.
 
-The S3 endpoint is `https://fsn1.your-objectstorage.com`; the application already uses path-style S3 requests, so no bucket-specific DNS name is required. CORS permits only `https://raid-dev.0x10d.tech`, `GET`, `PUT`, `POST`, and `HEAD`, and exposes `ETag`. The lifecycle aborts incomplete multipart uploads after one day or longer and omits any completed-object expiration or transition rule.
+The S3 endpoint is `https://de-s3.storage.bunnycdn.com`; the application uses path-style S3 requests, so no bucket-specific DNS name is required. Bunny uses the storage-zone name as the S3 access-key ID and the zone password as the S3 secret. The operator stores those application credentials in Infisical after creation; the Bunny API key remains distinct and is used only to manage the zone.
+
+Bunny's S3 preview does not support ACL, lifecycle, or configurable CORS APIs. Credentialed S3 access keeps media private, but the endpoint always returns `Access-Control-Allow-Origin: *`. This is accepted for the private presigned-URL upload design. Bunny expires incomplete multipart sessions after ten days; no completed-object expiration or transition is configured.
 
 Use of Longhorn, a Storage Box, or public buckets is rejected because the application requires private S3 multipart presigning directly from browsers. Backups remain deliberately out of scope despite the new S3 target.
 
@@ -47,7 +49,7 @@ Separate per-pod volumes and `emptyDir` are rejected because they make encrypted
 
 ### Divide secret ownership by lifecycle
 
-Application settings, Battle.net credentials, Warcraft Logs credentials, and Hetzner S3 credentials are synchronized from an application-specific Infisical project/path. The chart references but does not create the Forgejo Docker pull Secret, following the existing registry change's operator-managed `read:package` credential decision.
+Application settings, Battle.net credentials, Warcraft Logs credentials, and Bunny S3 credentials are synchronized from an application-specific Infisical project/path. The chart references but does not create the Forgejo Docker pull Secret, following the existing registry change's operator-managed `read:package` credential decision.
 
 This avoids plaintext configuration in Git and avoids placing a long-lived Forgejo Docker configuration in the OpenTofu state. The operator creates or refreshes the image-pull Secret separately before the first application sync.
 
@@ -59,7 +61,7 @@ The Newt backend policy permits only the Web Service. The Raid Replay Web policy
 
 ### Allow only workload-specific external dependencies
 
-Both application policies allow DNS and the PostgreSQL read/write Service. Web additionally permits HTTPS to `fsn1.your-objectstorage.com`, `www.warcraftlogs.com`, `oauth.battle.net`, and `eu.api.blizzard.com`. Worker permits HTTPS only to FSN1 Object Storage and `www.warcraftlogs.com` outside the cluster.
+Both application policies allow DNS and the PostgreSQL read/write Service. Web additionally permits HTTPS to `de-s3.storage.bunnycdn.com`, `www.warcraftlogs.com`, `oauth.battle.net`, and `eu.api.blizzard.com`. Worker permits HTTPS only to Bunny Storage and `www.warcraftlogs.com` outside the cluster.
 
 An application-wide rule allowing only Warcraft Logs is rejected: Web must complete Battle.net login and both workloads need S3 access. Broad `0.0.0.0/0` or wildcard FQDN allowances are rejected as they defeat the requested egress boundary.
 
@@ -71,7 +73,9 @@ The current Web source must also add trusted forwarded-header processing before 
 
 ## Risks / Trade-offs
 
-- [The object-storage provider or its configured version lacks a required bucket/CORS/lifecycle resource] → Confirm the provider schema during implementation and use the supported Hetzner S3 API provider surface without exposing credential values.
+- [Bunny S3 preview changes or lacks a required S3 operation] → Confirm the Bunny provider schema and S3 compatibility matrix during implementation. Keep the application dependent only on documented object and multipart operations.
+- [Bunny wildcard CORS is broader than the application can accept] → Do not expose direct browser uploads until a pull-zone CORS policy or another compatible storage provider is selected.
+- [Bunny does not expose multipart `ETag` response headers to browsers] → Verify browser access to `ETag` with a staging multipart upload before public deployment. Block direct browser multipart uploads if the header is unavailable.
 - [The image-pull Secret is absent or has insufficient Forgejo scope] → Require creation of a dedicated `read:package` pull credential and verify a private image pull before syncing the workloads.
 - [Forwarded headers are untrusted or unavailable] → Do not enable the Pangolin resource until the upstream source release has a narrowly trusted proxy configuration and OAuth callback verification succeeds.
 - [A migration fails after an incompatible release is synced] → Run and verify migrations before sync; roll back workloads only to a release compatible with the resulting schema.
@@ -80,7 +84,7 @@ The current Web source must also add trusted forwarded-header processing before 
 
 ## Migration Plan
 
-1. Apply `infrastructure/raid-replay` after placing the required Hetzner and S3 credentials in Infisical. Verify the bucket is private, CORS is limited to the final origin, and only incomplete multipart cleanup is configured.
+1. Place the Bunny account API key in Infisical, then apply `infrastructure/raid-replay` to create the S3-compatible Frankfurt storage zone. Store the resulting zone name and password as the application S3 access key and secret in Infisical without printing either value. Verify credentialed path-style access to `de-s3.storage.bunnycdn.com` and wildcard CORS behavior.
 2. Create the operator-managed Kubernetes Forgejo image-pull Secret with a dedicated `read:package` credential. Do not commit its Docker configuration.
 3. Confirm the upstream Raid Replay release has trusted forwarded-header support. Configure the Pangolin resource for `raid-dev.0x10d.tech` only after its tunnel backend and public HTTPS behavior are validated.
 4. Run and verify the database migration using the operator procedure before the first sync and before every schema-changing release.

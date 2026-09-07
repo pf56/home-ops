@@ -4,7 +4,7 @@ Raid Replay has immutable Web and Worker images in the internal Forgejo registry
 
 ## What Changes
 
-- Provision a private Hetzner Object Storage bucket in FSN1 from a new `infrastructure/raid-replay` OpenTofu root, including production-origin CORS and incomplete multipart-upload cleanup.
+- Provision a Bunny Storage S3-compatible zone in Frankfurt from a new `infrastructure/raid-replay` OpenTofu root. Bunny Storage's preview API provides wildcard CORS and automatically expires incomplete multipart sessions after ten days.
 - Add a GitOps-managed `raid-replay` Helm application with immutable Forgejo image digests, separate Web and Worker workloads, a CloudNativePG database, and a shared Data Protection key ring.
 - Synchronize application and S3 credentials from Infisical and reference an operator-managed Forgejo registry-pull credential without committing credential material.
 - Restrict Web and Worker traffic with Cilium policies and allow Newt to reach only the Raid Replay Web Service.
@@ -15,7 +15,7 @@ Raid Replay has immutable Web and Worker images in the internal Forgejo registry
 
 ### New Capabilities
 - `raid-replay-deployment`: GitOps deployment, persistent application dependencies, secure public exposure, and operational release prerequisites for Raid Replay.
-- `raid-replay-object-storage`: Terraform-managed private Hetzner Object Storage configuration for Raid Replay media.
+- `raid-replay-object-storage`: OpenTofu-managed Bunny Storage S3-compatible configuration for Raid Replay media.
 - `raid-replay-network-security`: Least-privilege Cilium connectivity for Raid Replay workloads and the Newt tunnel.
 
 ### Modified Capabilities
@@ -23,7 +23,7 @@ Raid Replay has immutable Web and Worker images in the internal Forgejo registry
 
 ## Impact
 
-- New `infrastructure/raid-replay` OpenTofu configuration using Hetzner Cloud and Infisical.
+- New `infrastructure/raid-replay` OpenTofu configuration using Bunny Storage and Infisical.
 - New `kubernetes/apps/raid-replay` Helm chart and a targeted update to the Newt Cilium policy.
 - Existing CloudNativePG, Longhorn, Infisical, Cilium, Newt, Pangolin, and Forgejo registry integrations.
 - The Raid Replay source repository must add trusted forwarded-header handling before public deployment so proxied HTTPS requests produce correct redirects, secure cookies, and OAuth callback URLs.

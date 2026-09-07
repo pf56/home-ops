@@ -1,34 +1,41 @@
 ## Purpose
 
-Provide a private FSN1 Hetzner Object Storage bucket that supports Raid Replay's direct browser media uploads and authorized playback contract.
+Provide a private Bunny Storage S3-compatible zone that supports Raid Replay's direct browser media uploads and authorized playback contract.
 
 ## ADDED Requirements
 
-### Requirement: Private FSN1 media bucket
-The system SHALL manage a dedicated private Raid Replay bucket in Hetzner Object Storage's FSN1 location through the `infrastructure/raid-replay` OpenTofu configuration. Application access credentials SHALL be supplied from Infisical rather than committed to configuration or state inputs.
+### Requirement: Private Bunny S3 media zone
+The system SHALL manage a dedicated S3-compatible Raid Replay storage zone in Bunny Storage's Frankfurt region through the `infrastructure/raid-replay` OpenTofu configuration. The Bunny account API key and application access credentials SHALL be supplied from Infisical rather than committed to configuration or state inputs.
 
 #### Scenario: Object storage infrastructure is applied
 - **WHEN** the Raid Replay OpenTofu configuration is applied with authorized external credentials
-- **THEN** a private bucket is available through `fsn1.your-objectstorage.com` for the Raid Replay application
+- **THEN** a private S3 storage zone is available through `de-s3.storage.bunnycdn.com` for the Raid Replay application
 
-### Requirement: Browser-origin CORS
-The bucket SHALL permit cross-origin S3 requests only from `https://raid-dev.0x10d.tech`, using `GET`, `PUT`, `POST`, and `HEAD`, and SHALL expose the `ETag` response header.
+### Requirement: Browser CORS compatibility
+The system SHALL use Bunny Storage's S3 endpoint for browser uploads, accepting its non-configurable wildcard CORS behavior. Authorization SHALL continue to rely on valid S3 credentials or presigned requests rather than browser-origin validation.
 
 #### Scenario: Authorized browser multipart upload
 - **WHEN** a browser at `https://raid-dev.0x10d.tech` uses a valid multipart presigned URL
-- **THEN** the browser can submit the requested upload part and read its `ETag` response header
+- **THEN** the browser can submit the requested upload part
 
-#### Scenario: Unapproved origin accesses storage
-- **WHEN** a browser from an origin other than `https://raid-dev.0x10d.tech` attempts a cross-origin storage request
-- **THEN** the bucket does not grant that origin CORS access
+#### Scenario: Another origin attempts storage access
+- **WHEN** a browser from any origin attempts a cross-origin storage request without valid S3 authorization
+- **THEN** Bunny Storage denies the request even though its CORS response permits the origin
 
-### Requirement: Incomplete upload cleanup without media expiration
-The bucket SHALL abort incomplete multipart uploads after at least one day and SHALL not automatically delete or transition completed media objects.
+### Requirement: Browser multipart response validation
+Before direct browser multipart uploads are enabled, the system SHALL verify that a browser can read the `ETag` returned by Bunny Storage's `UploadPart` response. The public deployment SHALL remain blocked if Bunny's non-configurable CORS response does not expose that header.
+
+#### Scenario: Multipart response is validated
+- **WHEN** an authorized staging browser uploads a multipart part through a presigned URL
+- **THEN** it can read the part's `ETag` and use it to complete the multipart upload
+
+### Requirement: Incomplete upload expiry without media expiration
+The system SHALL rely on Bunny Storage's ten-day multipart-session expiry and SHALL not configure completed-media expiration or transitions.
 
 #### Scenario: Multipart upload is abandoned
-- **WHEN** a multipart upload remains incomplete beyond the configured cleanup interval
-- **THEN** the object store aborts the incomplete upload
+- **WHEN** a multipart upload remains incomplete beyond ten days
+- **THEN** Bunny Storage expires the multipart session
 
 #### Scenario: Ready recording ages
-- **WHEN** a completed media object remains in the bucket beyond the incomplete-upload cleanup interval
-- **THEN** the lifecycle configuration preserves the completed object
+- **WHEN** a completed media object remains in the storage zone beyond the multipart-session expiry interval
+- **THEN** Bunny Storage preserves the completed object
