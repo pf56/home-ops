@@ -1,0 +1,10 @@
+{
+  "name": "raid-replay",
+  "namespace": "raid-replay",
+  "syncPolicy": {
+    "syncOptions": [
+      "CreateNamespace=true",
+      "ServerSideApply=true"
+    ]
+  }
+}

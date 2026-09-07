@@ -1,0 +1,92 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: raid-replay-web
+  labels:
+    app: raid-replay-web
+spec:
+  type: ClusterIP
+  selector:
+    app: raid-replay-web
+  ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: raid-replay-web
+  labels:
+    app: raid-replay-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: raid-replay-web
+  template:
+    metadata:
+      labels:
+        app: raid-replay-web
+    spec:
+      imagePullSecrets:
+        - name: {{ .Values.imagePullSecret }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1654
+        runAsGroup: 1654
+        fsGroup: 1654
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: web
+          image: {{ .Values.images.web }}
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          envFrom:
+            - secretRef:
+                name: raid-replay-application
+            - secretRef:
+                name: raid-replay-battle-net
+            - secretRef:
+                name: raid-replay-warcraft-logs
+            - secretRef:
+                name: raid-replay-object-storage
+          env:
+            - name: ConnectionStrings__raidreplay
+              valueFrom:
+                secretKeyRef:
+                  name: raid-replay-postgresql-app
+                  key: uri
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+          resources:
+{{ toYaml .Values.resources.web | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - name: data-protection
+              mountPath: /home/app/.aspnet/DataProtection-Keys
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: data-protection
+          persistentVolumeClaim:
+            claimName: raid-replay-data-protection
+        - name: tmp
+          emptyDir: {}

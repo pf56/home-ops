@@ -7,10 +7,10 @@
 
 ## 2. Kubernetes Application
 
-- [ ] 2.1 Create the `kubernetes/apps/raid-replay` Helm chart with ApplicationSet discovery metadata and a locked local PostgreSQL chart dependency for an isolated PostgreSQL 17 database; verify `helm dependency build`, `helm lint`, and `helm template` render one CloudNativePG cluster and no plaintext connection data.
-- [ ] 2.2 Add digest-pinned Web and Worker Deployments, a Web-only ClusterIP Service, readiness and liveness probes, non-root hardening, resource configuration, and the operator-managed Forgejo pull Secret reference; verify the rendered images exactly match the approved digests and no Worker Service is rendered.
-- [ ] 2.3 Add one Longhorn RWX PVC mounted at `/home/app/.aspnet/DataProtection-Keys` by both workloads with compatible write permissions; verify the rendered manifests reference the same claim from Web and Worker.
-- [ ] 2.4 Add Infisical authentication and static-secret synchronization for the application configuration, Battle.net, Warcraft Logs, and Bunny S3 values, and map the CloudNativePG generated connection URI to `ConnectionStrings__raidreplay`; verify rendered manifests contain only Secret references and no credential values.
+- [x] 2.1 Create the `kubernetes/apps/raid-replay` Helm chart with ApplicationSet discovery metadata and a locked local PostgreSQL chart dependency for an isolated PostgreSQL 17 database; verify `helm dependency build`, `helm lint`, and `helm template` render one CloudNativePG cluster and no plaintext connection data.
+- [x] 2.2 Add digest-pinned Web and Worker Deployments, a Web-only ClusterIP Service, readiness and liveness probes, non-root hardening, resource configuration, and the operator-managed Forgejo pull Secret reference; verify the rendered images exactly match the approved digests and no Worker Service is rendered.
+- [x] 2.3 Add one Longhorn RWX PVC mounted at `/home/app/.aspnet/DataProtection-Keys` by both workloads with compatible write permissions; verify the rendered manifests reference the same claim from Web and Worker.
+- [x] 2.4 Add Infisical authentication and static-secret synchronization for the application configuration, Battle.net, Warcraft Logs, and Bunny S3 values, and map the CloudNativePG generated connection URI to `ConnectionStrings__raidreplay`; verify rendered manifests contain only Secret references and no credential values.
 
 ## 3. Network Security
 

@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: raid-replay-worker
+  labels:
+    app: raid-replay-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: raid-replay-worker
+  template:
+    metadata:
+      labels:
+        app: raid-replay-worker
+    spec:
+      imagePullSecrets:
+        - name: {{ .Values.imagePullSecret }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1654
+        runAsGroup: 1654
+        fsGroup: 1654
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: worker
+          image: {{ .Values.images.worker }}
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: raid-replay-application
+            - secretRef:
+                name: raid-replay-battle-net
+            - secretRef:
+                name: raid-replay-warcraft-logs
+            - secretRef:
+                name: raid-replay-object-storage
+          env:
+            - name: ConnectionStrings__raidreplay
+              valueFrom:
+                secretKeyRef:
+                  name: raid-replay-postgresql-app
+                  key: uri
+          resources:
+{{ toYaml .Values.resources.worker | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - name: data-protection
+              mountPath: /home/app/.aspnet/DataProtection-Keys
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: data-protection
+          persistentVolumeClaim:
+            claimName: raid-replay-data-protection
+        - name: tmp
+          emptyDir: {}

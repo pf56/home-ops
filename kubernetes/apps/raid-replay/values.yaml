@@ -1,0 +1,39 @@
+images:
+  web: git.internal.paulfriedrich.me/pfriedrich/raid-replay-web@sha256:77d51b1ed10fdfe14dcd4445aefcd8384b77e8d8ba4531db222bb29835406e27
+  worker: git.internal.paulfriedrich.me/pfriedrich/raid-replay-worker@sha256:372b7e67e859f6741108f0c7757f37bd48ed826fff06788ad9015280c87acac2
+
+imagePullSecret: forgejo-registry
+
+resources:
+  web:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  worker:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+dataProtection:
+  storage: 1Gi
+
+infisical:
+  projectSlug: raid-replay
+  environmentSlug: dev
+  secretPaths:
+    application: /raid-replay/application
+    battleNet: /raid-replay/battle-net
+    warcraftLogs: /raid-replay/warcraft-logs
+    objectStorage: /raid-replay/object-storage
+
+postgresql:
+  version: "17"
+  database: raidreplay
+  storage:
+    size: 10Gi

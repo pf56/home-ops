@@ -1,0 +1,41 @@
+apiVersion: secrets.infisical.com/v1beta1
+kind: InfisicalAuth
+metadata:
+  name: infisical-auth
+spec:
+  infisicalConnectionRef:
+    name: infisical-connection
+    namespace: infisical-operator-system
+  method: universal
+  universal:
+    clientIdRef:
+      name: infisical-credentials
+      namespace: raid-replay
+      key: clientId
+    clientSecretRef:
+      name: infisical-credentials
+      namespace: raid-replay
+      key: clientSecret
+---
+{{- range $name, $path := .Values.infisical.secretPaths }}
+apiVersion: secrets.infisical.com/v1beta1
+kind: InfisicalStaticSecret
+metadata:
+  name: infisical-raid-replay-{{ kebabcase $name }}
+spec:
+  infisicalAuthRef:
+    name: infisical-auth
+    namespace: {{ $.Release.Namespace }}
+  syncOptions:
+    refreshInterval: 60s
+  sources:
+    - projectSlug: {{ $.Values.infisical.projectSlug }}
+      environmentSlug: {{ $.Values.infisical.environmentSlug }}
+      secretPath: {{ $path }}
+  targets:
+    - name: raid-replay-{{ kebabcase $name }}
+      namespace: {{ $.Release.Namespace }}
+      kind: Secret
+      creationPolicy: Owner
+---
+{{- end }}
