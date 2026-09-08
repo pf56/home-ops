@@ -58,6 +58,10 @@ spec:
             - secretRef:
                 name: raid-replay-object-storage
           env:
+            - name: AllowedHosts
+              value: {{ .Values.forwardedHeaders.allowedHost | quote }}
+            - name: ReverseProxy__TrustedProxyNetworks__0
+              value: {{ .Values.forwardedHeaders.trustedProxyNetwork | quote }}
             - name: ConnectionStrings__raidreplay
               valueFrom:
                 secretKeyRef:
