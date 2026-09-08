@@ -62,11 +62,33 @@ spec:
               value: {{ .Values.forwardedHeaders.allowedHost | quote }}
             - name: ReverseProxy__TrustedProxyNetworks__0
               value: {{ .Values.forwardedHeaders.trustedProxyNetwork | quote }}
-            - name: ConnectionStrings__raidreplay
+            - name: RAID_REPLAY_POSTGRES_HOST
               valueFrom:
                 secretKeyRef:
                   name: raid-replay-postgresql-app
-                  key: uri
+                  key: host
+            - name: RAID_REPLAY_POSTGRES_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: raid-replay-postgresql-app
+                  key: port
+            - name: RAID_REPLAY_POSTGRES_DATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: raid-replay-postgresql-app
+                  key: dbname
+            - name: RAID_REPLAY_POSTGRES_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: raid-replay-postgresql-app
+                  key: username
+            - name: RAID_REPLAY_POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: raid-replay-postgresql-app
+                  key: password
+            - name: ConnectionStrings__raidreplay
+              value: Host=$(RAID_REPLAY_POSTGRES_HOST);Port=$(RAID_REPLAY_POSTGRES_PORT);Database=$(RAID_REPLAY_POSTGRES_DATABASE);Username=$(RAID_REPLAY_POSTGRES_USERNAME);Password=$(RAID_REPLAY_POSTGRES_PASSWORD)
           readinessProbe:
             httpGet:
               path: /health
