@@ -93,10 +93,16 @@ spec:
             httpGet:
               path: /health
               port: http
+              httpHeaders:
+                - name: Host
+                  value: {{ .Values.forwardedHeaders.allowedHost | quote }}
           livenessProbe:
             httpGet:
               path: /alive
               port: http
+              httpHeaders:
+                - name: Host
+                  value: {{ .Values.forwardedHeaders.allowedHost | quote }}
           resources:
 {{ toYaml .Values.resources.web | nindent 12 }}
           securityContext:
