@@ -28,7 +28,7 @@ dataProtection:
   storage: 1Gi
 
 infisical:
-  projectSlug: raid-replay
+  projectSlug: raid-replay-x-dkm
   environmentSlug: dev
 
 postgresql:
