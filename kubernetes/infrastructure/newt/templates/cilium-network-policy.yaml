@@ -42,6 +42,15 @@ spec:
         serviceName: lk-react
         namespace: livekit
 
+  - toServices:
+    - k8sService:
+        serviceName: raid-replay-web
+        namespace: raid-replay
+    toPorts:
+      - ports:
+          - port: "80"
+            protocol: TCP
+
   - toCIDR:
         - 172.16.61.5/32
     toPorts:

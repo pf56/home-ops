@@ -1,0 +1,38 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: raid-replay-worker
+spec:
+  endpointSelector:
+    matchLabels:
+      app: raid-replay-worker
+  ingress: []
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s:k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: TCP
+            - port: "53"
+              protocol: UDP
+      rules:
+        dns:
+          - matchPattern: "*"
+    - toServices:
+        - k8sService:
+            serviceName: raid-replay-postgresql-rw
+            namespace: raid-replay
+      toPorts:
+        - ports:
+            - port: "5432"
+              protocol: TCP
+    - toFQDNs:
+        - matchName: de-s3.storage.bunnycdn.com
+        - matchName: www.warcraftlogs.com
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP

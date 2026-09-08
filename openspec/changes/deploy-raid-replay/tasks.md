@@ -14,9 +14,9 @@
 
 ## 3. Network Security
 
-- [ ] 3.1 Add a Cilium policy selecting the Web workload that allows ingress only from Newt and egress only to DNS, the Raid Replay PostgreSQL Service, `de-s3.storage.bunnycdn.com`, `www.warcraftlogs.com`, `oauth.battle.net`, and `eu.api.blizzard.com` on the required ports; verify `helm template` renders no broad CIDR or wildcard FQDN allowance.
-- [ ] 3.2 Add a Cilium policy selecting the Worker workload that denies application ingress and allows egress only to DNS, the Raid Replay PostgreSQL Service, `de-s3.storage.bunnycdn.com`, and `www.warcraftlogs.com` on the required ports; verify the rendered Worker policy has no Battle.net allowance.
-- [ ] 3.3 Update the existing Newt Cilium policy to allow only the Raid Replay Web Service HTTP port as its new backend; verify the rendered policy does not grant Newt access to the Worker or PostgreSQL workload.
+- [x] 3.1 Add a Cilium policy selecting the Web workload that allows ingress only from Newt and egress only to DNS, the Raid Replay PostgreSQL Service, `de-s3.storage.bunnycdn.com`, `www.warcraftlogs.com`, `oauth.battle.net`, and `eu.api.blizzard.com` on the required ports; verify `helm template` renders no broad CIDR or wildcard FQDN allowance.
+- [x] 3.2 Add a Cilium policy selecting the Worker workload that denies application ingress and allows egress only to DNS, the Raid Replay PostgreSQL Service, `de-s3.storage.bunnycdn.com`, and `www.warcraftlogs.com` on the required ports; verify the rendered Worker policy has no Battle.net allowance.
+- [x] 3.3 Update the existing Newt Cilium policy to allow only the Raid Replay Web Service HTTP port as its new backend; verify the rendered policy does not grant Newt access to the Worker or PostgreSQL workload.
 - [ ] 3.4 After application sync, verify Cilium policy status and runtime connectivity: approved Web and Worker dependencies succeed, while an unapproved external endpoint and Worker-to-Battle.net connection are denied.
 
 ## 4. External Release Gates
