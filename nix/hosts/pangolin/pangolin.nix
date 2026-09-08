@@ -124,6 +124,9 @@
                 address = ":3478/udp";
               };
             };
+
+            # https://github.com/traefik/traefik/issues/13697
+            certificatesResolvers.letsencrypt.acme.dnsChallenge.propagation.requireALLRNS = false;
           };
         };
 
