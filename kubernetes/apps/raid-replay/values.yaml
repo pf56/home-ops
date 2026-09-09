@@ -1,6 +1,6 @@
 images:
-  web: git.internal.paulfriedrich.me/pfriedrich/raid-replay-web@sha256:f1474890c2357f90844872713ee7f98fb27b448524c9c1acc7f98b3e9aa60ded
-  worker: git.internal.paulfriedrich.me/pfriedrich/raid-replay-worker@sha256:5aa8b88126ec12a5fd04af77112d407a6273d035382ad60e799b09b35046fca7
+  web: git.internal.paulfriedrich.me/pfriedrich/raid-replay-web@sha256:e44ed9b0781f517277f1bac02c43c621f50f2345ba1445883058780524dc4a0d
+  worker: git.internal.paulfriedrich.me/pfriedrich/raid-replay-worker@sha256:46329e6224ac92014dc6c557dbb0dff82519be02dbe334ba004bf027beaff50b
 
 imagePullSecret: forgejo-registry
 
