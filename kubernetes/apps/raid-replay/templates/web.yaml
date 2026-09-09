@@ -27,6 +27,8 @@ spec:
       app: raid-replay-web
   template:
     metadata:
+      annotations:
+        checksum/appsettings: {{ include (print $.Template.BasePath "/appsettings-config.yaml") . | sha256sum }}
       labels:
         app: raid-replay-web
     spec:
@@ -58,10 +60,6 @@ spec:
             - secretRef:
                 name: raid-replay-object-storage
           env:
-            - name: AllowedHosts
-              value: {{ .Values.forwardedHeaders.allowedHost | quote }}
-            - name: ReverseProxy__TrustedProxyNetworks__0
-              value: {{ .Values.forwardedHeaders.trustedProxyNetwork | quote }}
             - name: RAID_REPLAY_POSTGRES_HOST
               valueFrom:
                 secretKeyRef:
@@ -112,11 +110,18 @@ spec:
                 - ALL
             readOnlyRootFilesystem: true
           volumeMounts:
+            - name: appsettings
+              mountPath: /app/appsettings.Production.json
+              subPath: appsettings.Production.json
+              readOnly: true
             - name: data-protection
               mountPath: /home/app/.aspnet/DataProtection-Keys
             - name: tmp
               mountPath: /tmp
       volumes:
+        - name: appsettings
+          configMap:
+            name: raid-replay-appsettings
         - name: data-protection
           persistentVolumeClaim:
             claimName: raid-replay-data-protection

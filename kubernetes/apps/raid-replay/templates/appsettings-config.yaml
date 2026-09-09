@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: raid-replay-appsettings
+data:
+  appsettings.Production.json: |
+    {
+      "AllowedHosts": {{ .Values.forwardedHeaders.allowedHost | quote }},
+      "ReverseProxy": {
+        "TrustedProxyNetworks": [
+          {{ .Values.forwardedHeaders.trustedProxyNetwork | quote }}
+        ]
+      }
+    }

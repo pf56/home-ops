@@ -11,6 +11,8 @@ spec:
       app: raid-replay-worker
   template:
     metadata:
+      annotations:
+        checksum/appsettings: {{ include (print $.Template.BasePath "/appsettings-config.yaml") . | sha256sum }}
       labels:
         app: raid-replay-worker
     spec:
@@ -72,11 +74,18 @@ spec:
                 - ALL
             readOnlyRootFilesystem: true
           volumeMounts:
+            - name: appsettings
+              mountPath: /app/appsettings.Production.json
+              subPath: appsettings.Production.json
+              readOnly: true
             - name: data-protection
               mountPath: /home/app/.aspnet/DataProtection-Keys
             - name: tmp
               mountPath: /tmp
       volumes:
+        - name: appsettings
+          configMap:
+            name: raid-replay-appsettings
         - name: data-protection
           persistentVolumeClaim:
             claimName: raid-replay-data-protection
