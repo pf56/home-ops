@@ -10,5 +10,591 @@ data:
         "TrustedProxyNetworks": [
           {{ .Values.forwardedHeaders.trustedProxyNetwork | quote }}
         ]
+      },
+
+      "RaidTierCatalog": {
+        "Tiers": [
+          {
+            "Id": "venomous-abyss",
+            "IsCurrent": true,
+            "ZoneId": "3004",
+            "ZoneName": "Venomous Abyss",
+            "Encounters": [
+              {
+                "Id": "3470",
+                "Name": "Nek'zali the Soulcoiler"
+              },
+              {
+                "Id": "3445",
+                "Name": "Entombed Sentinels"
+              },
+              {
+                "Id": "3455",
+                "Name": "Vashnik the Malignant"
+              },
+              {
+                "Id": "3497",
+                "Name": "The Lost Explorers"
+              },
+              {
+                "Id": "3420",
+                "Name": "Sszorak"
+              },
+              {
+                "Id": "3421",
+                "Name": "The Twin Fangs"
+              },
+              {
+                "Id": "3429",
+                "Name": "The Coiled Altar"
+              },
+              {
+                "Id": "3492",
+                "Name": "Ula'tek"
+              }
+            ],
+            "Difficulties": [
+              {
+                "Id": "5",
+                "Label": "Mythic"
+              },
+              {
+                "Id": "4",
+                "Label": "Heroic"
+              },
+              {
+                "Id": "3",
+                "Label": "Normal"
+              }
+            ]
+          }
+        ]
+      },
+      
+      "PublicRaidProgress": {
+        "TierId": "venomous-abyss",
+        "StartsAt": "2026-08-11T00:00:00Z",
+        "Difficulties": [
+          {
+            "Id": "5",
+            "Order": 5,
+            "Label": "Mythic"
+          },
+          {
+            "Id": "4",
+            "Order": 4,
+            "Label": "Heroic"
+          },
+          {
+            "Id": "3",
+            "Order": 3,
+            "Label": "Normal"
+          }
+        ],
+        "Guilds": [
+          {
+            "ExternalGuildId": "653236",
+            "DisplayName": "Added",
+            "TimeZone": "Europe/Berlin",
+            "RefreshSlots": [
+              {
+                "Day": "Monday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Monday",
+                "LocalTime": "21:00:00"
+              },
+              {
+                "Day": "Monday",
+                "LocalTime": "21:30:00"
+              },
+              {
+                "Day": "Monday",
+                "LocalTime": "22:00:00"
+              },
+              {
+                "Day": "Monday",
+                "LocalTime": "22:30:00"
+              },
+              {
+                "Day": "Monday",
+                "LocalTime": "23:00:00"
+              },
+              {
+                "Day": "Monday",
+                "LocalTime": "23:40:00"
+              },
+              {
+                "Day": "Tuesday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "21:00:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "21:30:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "22:00:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "22:30:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "23:00:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "23:40:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Friday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Saturday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "00:00:00"
+              }
+            ]
+          },
+          {
+            "ExternalGuildId": "380057",
+            "DisplayName": "Below Average",
+            "TimeZone": "Europe/Berlin",
+            "RefreshSlots": [
+              {
+                "Day": "Monday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Tuesday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "20:30:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "21:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "21:30:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "22:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "22:30:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "23:10:00"
+              },
+              {
+                "Day": "Friday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Saturday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "20:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "20:30:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "21:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "21:30:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "22:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "22:40:00"
+              }
+            ]
+          },
+          {
+            "ExternalGuildId": "462049",
+            "DisplayName": "Myth",
+            "TimeZone": "Europe/Berlin",
+            "RefreshSlots": [
+              {
+                "Day": "Monday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Monday",
+                "LocalTime": "19:30:00"
+              },
+              {
+                "Day": "Monday",
+                "LocalTime": "20:00:00"
+              },
+              {
+                "Day": "Monday",
+                "LocalTime": "20:30:00"
+              },
+              {
+                "Day": "Monday",
+                "LocalTime": "21:00:00"
+              },
+              {
+                "Day": "Monday",
+                "LocalTime": "21:30:00"
+              },
+              {
+                "Day": "Monday",
+                "LocalTime": "22:00:00"
+              },
+              {
+                "Day": "Monday",
+                "LocalTime": "22:30:00"
+              },
+              {
+                "Day": "Monday",
+                "LocalTime": "23:10:00"
+              },
+              {
+                "Day": "Tuesday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "19:30:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "20:00:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "20:30:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "21:00:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "21:30:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "22:00:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "22:30:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "23:10:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "19:30:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "20:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "20:30:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "21:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "21:30:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "22:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "22:30:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "23:10:00"
+              },
+              {
+                "Day": "Friday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Saturday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "19:30:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "20:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "20:30:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "21:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "21:30:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "22:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "22:30:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "23:10:00"
+              }
+            ]
+          },
+          {
+            "ExternalGuildId": "685337",
+            "DisplayName": "Serious Business",
+            "TimeZone": "Europe/Berlin",
+            "RefreshSlots": [
+              {
+                "Day": "Monday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Tuesday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "20:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "20:30:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "21:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "21:30:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "22:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "22:40:00"
+              },
+              {
+                "Day": "Friday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Saturday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "20:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "20:30:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "21:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "21:30:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "22:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "22:30:00"
+              }
+            ]
+          },
+          {
+            "ExternalGuildId": "714825",
+            "DisplayName": "Solids",
+            "TimeZone": "Europe/Berlin",
+            "RefreshSlots": [
+              {
+                "Day": "Monday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Tuesday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "20:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "20:30:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "21:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "21:30:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "22:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "22:30:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "23:10:00"
+              },
+              {
+                "Day": "Friday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Saturday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "20:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "20:30:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "21:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "21:30:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "22:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "22:30:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "23:10:00"
+              }
+            ]
+          }
+        ]
       }
     }
