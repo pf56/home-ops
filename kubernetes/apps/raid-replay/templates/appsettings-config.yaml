@@ -259,6 +259,137 @@ data:
             ]
           },
           {
+            "ExternalGuildId": "789650",
+            "DisplayName": "hope is overrated",
+            "TimeZone": "Europe/Berlin",
+            "RefreshSlots": [
+              {
+                "Day": "Monday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Monday",
+                "LocalTime": "19:30:00"
+              },
+              {
+                "Day": "Monday",
+                "LocalTime": "20:00:00"
+              },
+              {
+                "Day": "Monday",
+                "LocalTime": "20:30:00"
+              },
+              {
+                "Day": "Monday",
+                "LocalTime": "21:00:00"
+              },
+              {
+                "Day": "Monday",
+                "LocalTime": "21:30:00"
+              },
+              {
+                "Day": "Monday",
+                "LocalTime": "22:00:00"
+              },
+              {
+                "Day": "Monday",
+                "LocalTime": "22:30:00"
+              },
+              {
+                "Day": "Monday",
+                "LocalTime": "23:10:00"
+              },
+              {
+                "Day": "Tuesday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "19:30:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "20:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "20:30:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "21:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "21:30:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "22:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "22:30:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "23:10:00"
+              },
+              {
+                "Day": "Friday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Saturday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "19:30:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "20:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "20:30:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "21:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "21:30:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "22:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "22:30:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "23:10:00"
+              }
+            ]
+          },
+          {
             "ExternalGuildId": "462049",
             "DisplayName": "Myth",
             "TimeZone": "Europe/Berlin",
@@ -592,6 +723,89 @@ data:
               {
                 "Day": "Sunday",
                 "LocalTime": "23:10:00"
+              }
+            ]
+          },
+          {
+            "ExternalGuildId": "88997",
+            "DisplayName": "Waifs and Strays",
+            "TimeZone": "Europe/Berlin",
+            "RefreshSlots": [
+              {
+                "Day": "Monday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Tuesday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "20:30:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "21:00:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "21:30:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "22:00:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "22:30:00"
+              },
+              {
+                "Day": "Wednesday",
+                "LocalTime": "23:10:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "20:30:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "21:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "21:30:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "22:00:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "22:30:00"
+              },
+              {
+                "Day": "Thursday",
+                "LocalTime": "23:10:00"
+              },
+              {
+                "Day": "Friday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Saturday",
+                "LocalTime": "00:00:00"
+              },
+              {
+                "Day": "Sunday",
+                "LocalTime": "00:00:00"
               }
             ]
           }
