@@ -4,7 +4,7 @@ helm:
     value: quay.io/jetstack/cert-manager-cainjector
     forcestring: true
   - name: cert-manager.cainjector.image.tag
-    value: v1.21.1
+    value: v1.21.2
     forcestring: true
   - name: cert-manager.image.repository
     value: quay.io/jetstack/cert-manager-controller
