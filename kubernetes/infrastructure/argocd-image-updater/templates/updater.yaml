@@ -37,7 +37,7 @@ spec:
       useAnnotations: false
       images:
         - alias: "continuwuity"
-          imageName: "forgejo.ellis.link/continuwuation/continuwuity:v26.8.x"
+          imageName: "forgejo.ellis.link/continuwuation/continuwuity:v26.9.x"
     - namePattern: "jellyfin"
       useAnnotations: false
       images:
