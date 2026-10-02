@@ -18,9 +18,9 @@
 ## 3. Migration and recovery
 
 - [x] 3.1 Run Nix formatting and deterministic Nix, OpenTofu, Helm, and OpenSpec validation for the declarative changes.
-- [ ] 3.2 Operator: provision the Forgejo VM, create the administrative owner and private `home-ops` repository, and register the shared repository-scoped deploy key without exposing its private material.
-- [ ] 3.3 Operator: while SourceHut remains active, synchronize the manually managed Argo credential, verify port-2222 SSH host verification, and confirm Argo CD and Image Updater can authenticate to Forgejo.
-- [ ] 3.4 Operator: mirror all `home-ops` refs to Forgejo, push the source-transition revision to both remotes, and synchronize Argo CD from Forgejo.
-- [ ] 3.5 Operator: verify self-management, root ApplicationSets, generated applications, and an Image Updater Git write-back commit are Synced and Healthy through Forgejo.
+- [x] 3.2 Operator: provision the Forgejo VM, create the administrative owner and private `home-ops` repository, and register the shared repository-scoped deploy key without exposing its private material.
+- [x] 3.3 Operator: while SourceHut remains active, synchronize the manually managed Argo credential, verify port-2222 SSH host verification, and confirm Argo CD and Image Updater can authenticate to Forgejo.
+- [x] 3.4 Operator: mirror all `home-ops` refs to Forgejo, push the source-transition revision to both remotes, and synchronize Argo CD from Forgejo.
+- [x] 3.5 Operator: verify self-management, root ApplicationSets, generated applications, and an Image Updater Git write-back commit are Synced and Healthy through Forgejo.
 - [ ] 3.6 Operator: verify Forgejo dump restoration prerequisites and that GitHub contains the complete `home-ops` mirror; set Forgejo as the primary local remote.
 - [ ] 3.7 Operator: delete SourceHut only after every migration validation succeeds; retain the local rollback checkout and GitHub mirror.
