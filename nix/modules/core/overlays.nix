@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, lib, ... }:
 {
-  flake.overlays = import ../../overlays { inherit inputs; };
+  flake.overlays = import ../../overlays { inherit inputs; inherit lib; };
 }

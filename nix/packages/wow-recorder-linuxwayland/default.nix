@@ -15,18 +15,18 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "wow-recorder-linuxwayland";
-  version = "1.0.7";
+  version = "1.0.12";
 
   src = fetchFromGitHub {
     owner = "JohanWes";
     repo = "wow-recorder-linuxwayland";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5TgLQqHSqnsda8wzjGIOg1ofdfnFRaFnplYQvbRKiyc=";
+    hash = "sha256-w89CC0RKwU15Zv4K0oSAE6es/RXGSPvt0idDMgGEH5I=";
   };
 
   cargoRoot = "native";
   buildAndTestSubdir = "native";
-  cargoHash = "sha256-rZd4tjH57hodRbz72J5R0erZ2f2qGy9C7z3srhFAzdE=";
+  cargoHash = "sha256-UpOe3/v36cgeIlm6jPgkAFewtXwKBgSXVCsBImpgze8=";
 
   postPatch = ''
     patchShebangs tests/native/bin

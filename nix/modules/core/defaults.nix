@@ -46,7 +46,7 @@
                 nixpkgs-unstable.flake = inputs.nixpkgs;
                 nixpkgs-stable.flake = inputs.nixpkgs-stable;
               };
-              nix.nixPath = lib.mapAttrsToList (key: value: "${key}=${value.to.path}") config.nix.registry;
+              nix.settings.nix-path = lib.mapAttrsToList (key: value: "${key}=${value.to.path}") config.nix.registry;
             }
           )
         ];
