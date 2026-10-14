@@ -75,7 +75,7 @@
 
             "quota.default".TOTAL = "12 GiB";
 
-            actions.ENABLED = false;
+            actions.ENABLED = true;
           };
         };
 

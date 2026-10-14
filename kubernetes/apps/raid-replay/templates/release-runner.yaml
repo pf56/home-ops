@@ -1,0 +1,141 @@
+{{- if .Values.releaseRunner.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: raid-replay-release-runner
+  labels:
+    app: raid-replay-release-runner
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: raid-replay-release-runner
+  template:
+    metadata:
+      labels:
+        app: raid-replay-release-runner
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: runner
+          image: {{ .Values.releaseRunner.image | quote }}
+          imagePullPolicy: IfNotPresent
+          command:
+            - forgejo-runner
+            - daemon
+            - --config
+            - /runner-config/config.yaml
+          env:
+            - name: RAID_REPLAY_POSTGRES_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.releaseRunner.databaseSecret }}
+                  key: host
+            - name: RAID_REPLAY_POSTGRES_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.releaseRunner.databaseSecret }}
+                  key: port
+            - name: RAID_REPLAY_POSTGRES_DATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.releaseRunner.databaseSecret }}
+                  key: dbname
+            - name: RAID_REPLAY_POSTGRES_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.releaseRunner.databaseSecret }}
+                  key: username
+            - name: RAID_REPLAY_POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.releaseRunner.databaseSecret }}
+                  key: password
+          resources:
+{{ toYaml .Values.releaseRunner.resources | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - name: registration
+              mountPath: /runner-config
+              readOnly: true
+            - name: podman-socket
+              mountPath: /run/podman
+            - name: runner-data
+              mountPath: /data
+            - name: tmp
+              mountPath: /tmp
+        - name: podman
+          image: {{ .Values.releaseRunner.podmanImage | quote }}
+          imagePullPolicy: IfNotPresent
+          command:
+            - podman
+            - system
+            - service
+            - --time=0
+            - unix:///run/podman/podman.sock
+          env:
+            - name: HOME
+              value: /home/podman
+            - name: XDG_RUNTIME_DIR
+              value: /run/user/1000
+            - name: REGISTRY_AUTH_FILE
+              value: /run/registry-auth/auth.json
+          resources:
+{{ toYaml .Values.releaseRunner.resources | nindent 12 }}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - name: podman-socket
+              mountPath: /run/podman
+            - name: podman-runtime
+              mountPath: /run/user/1000
+            - name: podman-storage
+              mountPath: /home/podman/.local/share/containers
+            - name: registry-auth
+              mountPath: /run/registry-auth
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: registration
+          secret:
+            secretName: {{ .Values.releaseRunner.registrationSecret }}
+            items:
+              - key: config.yaml
+                path: config.yaml
+        - name: podman-socket
+          emptyDir: {}
+        - name: podman-runtime
+          emptyDir: {}
+        - name: podman-storage
+          emptyDir: {}
+        - name: registry-auth
+          secret:
+            secretName: {{ .Values.releaseRunner.registryAuthSecret }}
+            items:
+              - key: .dockerconfigjson
+                path: auth.json
+        - name: runner-data
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
+{{- end }}

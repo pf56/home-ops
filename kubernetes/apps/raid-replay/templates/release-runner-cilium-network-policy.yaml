@@ -1,0 +1,36 @@
+{{- if .Values.releaseRunner.enabled }}
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: raid-replay-release-runner
+spec:
+  endpointSelector:
+    matchLabels:
+      app: raid-replay-release-runner
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            "k8s:io.kubernetes.pod.namespace": kube-system
+            "k8s:k8s-app": kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: ANY
+          rules:
+            dns:
+              - matchPattern: "*"
+    - toServices:
+        - k8sService:
+            serviceName: raid-replay-postgresql-rw
+            namespace: raid-replay
+      toPorts:
+        - ports:
+            - port: "5432"
+              protocol: TCP
+    - toFQDNs:
+        - matchName: git.internal.paulfriedrich.me
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
+{{- end }}

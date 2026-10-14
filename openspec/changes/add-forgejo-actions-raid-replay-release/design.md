@@ -31,6 +31,8 @@ The repository is strictly private and trusted, so anyone able to alter a releas
 
 A runner on the Forgejo VM was rejected because the database Service is intentionally cluster-internal. Mounting a host Docker socket or using privileged Docker-in-Docker was rejected because it expands the runner from repository-scoped release authority to host or node authority. The selected runner executor and image builder must run without a host Docker socket or privileged container; validate required Forgejo Actions compatibility before accepting an alternative.
 
+The operator verified the Forgejo Runner 13 OCI image against Forgejo 15.0.9 in a disposable trusted repository, using rootless Podman 5.8.7 for job containers and image building. Pin the runner image to `data.forgejo.org/forgejo/runner@sha256:874c731a92850983e43f24dfe5a92a686092441324dd8844de28d3aac71b09fc`; do not deploy the mutable `:13` tag.
+
 ### Build and execute a migration bundle before image publication
 
 The trusted release workflow builds a migration bundle from immutable source revision `R` and transfers it as a Forgejo Actions artifact to the release job. That job executes the bundle using the generated database connection, with workflow-level serialization and an application-controlled PostgreSQL migration lock. It then builds and publishes the Web and Worker images from the same revision `R` only after a successful migration.
