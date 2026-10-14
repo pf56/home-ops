@@ -15,6 +15,7 @@ spec:
       labels:
         app: raid-replay-release-runner
     spec:
+      hostUsers: false
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true

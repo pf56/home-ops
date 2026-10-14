@@ -33,6 +33,8 @@ A runner on the Forgejo VM was rejected because the database Service is intentio
 
 The operator verified the Forgejo Runner 13 OCI image against Forgejo 15.0.9 in a disposable trusted repository, using rootless Podman 5.8.7 for job containers and image building. Pin the runner image to `data.forgejo.org/forgejo/runner@sha256:874c731a92850983e43f24dfe5a92a686092441324dd8844de28d3aac71b09fc`; do not deploy the mutable `:13` tag.
 
+The runner pod uses Kubernetes user namespaces (`hostUsers: false`) to support nested rootless Podman without relaxing the PodSecurity baseline seccomp profile. Both containers remain non-root, drop all Linux capabilities, disallow privilege escalation, and the pod has no Kubernetes service-account token; its network access remains constrained by Cilium.
+
 ### Build and execute a migration bundle before image publication
 
 The trusted release workflow builds a migration bundle from immutable source revision `R` and transfers it as a Forgejo Actions artifact to the release job. That job executes the bundle using the generated database connection, with workflow-level serialization and an application-controlled PostgreSQL migration lock. It then builds and publishes the Web and Worker images from the same revision `R` only after a successful migration.
