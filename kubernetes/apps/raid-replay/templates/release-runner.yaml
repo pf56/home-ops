@@ -115,8 +115,8 @@ spec:
               mountPath: /run/podman
             - name: podman-runtime
               mountPath: /run/user/1000
-            - name: podman-storage
-              mountPath: /home/podman/.local/share/containers
+            - name: podman-home
+              mountPath: /home/podman
             - name: registry-auth
               mountPath: /run/registry-auth
               readOnly: true
@@ -133,7 +133,7 @@ spec:
           emptyDir: {}
         - name: podman-runtime
           emptyDir: {}
-        - name: podman-storage
+        - name: podman-home
           emptyDir: {}
         - name: registry-auth
           secret:

@@ -7,7 +7,7 @@
 
 - [x] 2.1 Add the dedicated repository-scoped Raid Replay release runner to the existing Raid Replay Helm chart in the `raid-replay` namespace, including its release label, rootless execution configuration, and references to operator-managed registration and generated database Secrets; verify `helm lint` and `helm template` render no credential values or Kubernetes/Argo CD credentials.
 - [x] 2.2 Add a Cilium policy for the release runner that permits only DNS, `raid-replay-postgresql-rw:5432`, and HTTPS to the internal Forgejo origin and registry; verify the rendered policy has no broad CIDR, wildcard FQDN, host-socket, privileged-container, or Kubernetes API allowance.
-- [ ] 2.3 Operator: create and inject a repository-scoped Forgejo runner-registration Secret without committing it, then register the runner only with the trusted Raid Replay repository; verify it cannot accept a job from another repository and revoke or rotate the registration material if registration is abandoned.
+- [x] 2.3 Operator: create and inject a repository-scoped Forgejo runner-registration Secret without committing it, then register the runner only with the trusted Raid Replay repository; verify it cannot accept a job from another repository and revoke or rotate the registration material if registration is abandoned.
 - [ ] 2.4 After deployment, verify from the release runner that its service account has no Kubernetes write permissions and it has no Argo CD or `home-ops` Git credential; verify approved PostgreSQL and Forgejo/registry connections work while an unapproved destination is denied.
 
 ## 3. Migration-Gated Release Workflow
