@@ -12,7 +12,7 @@ machine:
             {
               "names": [
                 "accept", "accept4", "access", "adjtimex", "alarm", "bind", "brk",
-                "capget", "capset", "chdir", "chmod", "chown", "clock_adjtime",
+                "arch_prctl", "capget", "capset", "chdir", "chmod", "chown", "clock_adjtime",
                 "clock_getres", "clock_gettime", "clock_nanosleep", "close", "close_range",
                 "connect", "copy_file_range", "creat", "dup", "dup2", "dup3", "epoll_create",
                 "epoll_create1", "epoll_ctl", "epoll_pwait", "epoll_pwait2", "epoll_wait",
