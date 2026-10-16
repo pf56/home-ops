@@ -81,11 +81,12 @@ spec:
           image: {{ .Values.releaseRunner.podmanImage | quote }}
           imagePullPolicy: IfNotPresent
           command:
-            - podman
-            - system
-            - service
-            - --time=0
-            - unix:///run/podman/podman.sock
+            - /bin/sh
+            - -ec
+            - |
+              cp /run/registry-auth-source/auth.json "$REGISTRY_AUTH_FILE"
+              chmod 600 "$REGISTRY_AUTH_FILE"
+              exec podman system service --time=0 unix:///run/podman/podman.sock
           env:
             - name: HOME
               value: /home/podman
@@ -118,8 +119,10 @@ spec:
             - name: podman-home
               mountPath: /home/podman
             - name: registry-auth
-              mountPath: /run/registry-auth
+              mountPath: /run/registry-auth-source
               readOnly: true
+            - name: registry-auth-runtime
+              mountPath: /run/registry-auth
             - name: tmp
               mountPath: /tmp
       volumes:
@@ -141,6 +144,9 @@ spec:
             items:
               - key: .dockerconfigjson
                 path: auth.json
+        - name: registry-auth-runtime
+          emptyDir:
+            medium: Memory
         - name: runner-data
           emptyDir: {}
         - name: tmp

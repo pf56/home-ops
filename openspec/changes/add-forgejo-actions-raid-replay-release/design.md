@@ -35,6 +35,8 @@ The operator verified the Forgejo Runner 13 OCI image against Forgejo 15.0.9 in 
 
 The runner pod uses Kubernetes user namespaces (`hostUsers: false`) to support nested rootless Podman. The Podman sidecar uses a Talos-distributed `Localhost` seccomp profile with a default-deny syscall policy and explicit rules for user-namespace creation and namespace-local mount operations; it does not use `Unconfined`. The sidecar remains non-root and drops all capabilities except `SETUID` and `SETGID`, which its user-namespace mapping helpers require; privilege escalation is enabled only there so those helpers can run. The Forgejo Runner container remains non-root, drops all capabilities, and disallows privilege escalation. The pod has no Kubernetes service-account token, and its network access remains constrained by Cilium.
 
+The Podman sidecar reads the existing registry pull Secret from a read-only mount, then copies its Docker config into a memory-backed `emptyDir` for Podman's writable auth file. This keeps the registry credential out of rendered Helm output and limits the writable copy to the Pod lifetime.
+
 ### Build and execute a migration bundle before image publication
 
 The trusted release workflow builds a migration bundle from immutable source revision `R` and transfers it as a Forgejo Actions artifact to the release job. That job executes the bundle using the generated database connection, with workflow-level serialization and an application-controlled PostgreSQL migration lock. It then builds and publishes the Web and Worker images from the same revision `R` only after a successful migration.
