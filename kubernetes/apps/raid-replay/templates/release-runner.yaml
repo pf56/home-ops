@@ -100,7 +100,13 @@ spec:
             runAsUser: 1000
             runAsGroup: 1000
             allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
             readOnlyRootFilesystem: true
+            seccompProfile:
+              type: Localhost
+              localhostProfile: profiles/raid-replay-podman.json
           volumeMounts:
             - name: podman-socket
               mountPath: /run/podman
