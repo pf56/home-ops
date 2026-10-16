@@ -86,7 +86,7 @@ spec:
             - |
               cp /run/registry-auth-source/auth.json "$REGISTRY_AUTH_FILE"
               chmod 600 "$REGISTRY_AUTH_FILE"
-              exec podman system service --time=0 unix:///run/podman/podman.sock
+              exec podman --storage-driver=vfs system service --time=0 unix:///run/podman/podman.sock
           env:
             - name: HOME
               value: /home/podman

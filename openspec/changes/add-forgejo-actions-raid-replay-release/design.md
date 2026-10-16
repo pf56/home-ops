@@ -37,6 +37,8 @@ The runner pod uses Kubernetes user namespaces (`hostUsers: false`) to support n
 
 The Podman sidecar reads the existing registry pull Secret from a read-only mount, then copies its Docker config into a memory-backed `emptyDir` for Podman's writable auth file. This keeps the registry credential out of rendered Helm output and limits the writable copy to the Pod lifetime.
 
+The Podman service uses the `vfs` storage driver because its rootless `overlay` store failed during image pulls in the Kubernetes pod. `vfs` avoids nested overlay mounts at the cost of additional ephemeral disk use and slower image operations.
+
 ### Build and execute a migration bundle before image publication
 
 The trusted release workflow builds a migration bundle from immutable source revision `R` and transfers it as a Forgejo Actions artifact to the release job. That job executes the bundle using the generated database connection, with workflow-level serialization and an application-controlled PostgreSQL migration lock. It then builds and publishes the Web and Worker images from the same revision `R` only after a successful migration.
