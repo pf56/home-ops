@@ -107,7 +107,7 @@ spec:
               add:
                 - SETGID
                 - SETUID
-            readOnlyRootFilesystem: true
+            readOnlyRootFilesystem: false
             seccompProfile:
               type: Localhost
               localhostProfile: profiles/raid-replay-podman.json

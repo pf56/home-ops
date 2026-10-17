@@ -37,7 +37,7 @@ The runner pod uses Kubernetes user namespaces (`hostUsers: false`) to support n
 
 The Podman sidecar reads the existing registry pull Secret from a read-only mount, then copies its Docker config into a memory-backed `emptyDir` for Podman's writable auth file. This keeps the registry credential out of rendered Helm output and limits the writable copy to the Pod lifetime.
 
-The Podman service uses the `vfs` storage driver because its rootless `overlay` store failed during image pulls in the Kubernetes pod. `vfs` avoids nested overlay mounts at the cost of additional ephemeral disk use and slower image operations.
+The Podman service uses the `vfs` storage driver because its rootless `overlay` store failed during image pulls in the Kubernetes pod. `vfs` avoids nested overlay mounts at the cost of additional ephemeral disk use and slower image operations. Its container root filesystem is writable so Podman can stage pull data under `/var/tmp`; the Forgejo Runner container remains read-only.
 
 ### Build and execute a migration bundle before image publication
 
