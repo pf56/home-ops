@@ -31,21 +31,6 @@ infisical:
   projectSlug: raid-replay-x-dkm
   environmentSlug: dev
 
-releaseRunner:
-  enabled: true
-  image: data.forgejo.org/forgejo/runner@sha256:874c731a92850983e43f24dfe5a92a686092441324dd8844de28d3aac71b09fc
-  podmanImage: quay.io/podman/stable:v5.8.7
-  registrationSecret: raid-replay-release-runner
-  databaseSecret: raid-replay-postgresql-app
-  registryAuthSecret: forgejo-registry
-  resources:
-    requests:
-      cpu: 100m
-      memory: 256Mi
-    limits:
-      cpu: 2
-      memory: 2Gi
-
 postgresql:
   version: "17"
   database: raidreplay

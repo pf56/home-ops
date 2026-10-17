@@ -164,5 +164,4 @@ worker:
     - "@./patches/enable-peering.yaml"
     - "@./patches/dns-config.yaml"
     - "@./patches/enable-user-namespaces.yaml"
-    - "@./patches/rootless-podman-seccomp.yaml"
     - "@./patches/longhorn-common.yaml"
