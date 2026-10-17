@@ -86,6 +86,11 @@ spec:
             - |
               cp /run/registry-auth-source/auth.json "$REGISTRY_AUTH_FILE"
               chmod 600 "$REGISTRY_AUTH_FILE"
+              mkdir -p "$HOME/.config/containers"
+              cat > "$HOME/.config/containers/containers.conf" <<'EOF'
+              [network]
+              default_rootless_network_cmd = "slirp4netns"
+              EOF
               exec podman --storage-driver=vfs system service --time=0 unix:///run/podman/podman.sock
           env:
             - name: HOME
