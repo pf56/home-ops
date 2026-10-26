@@ -10,5 +10,5 @@ helm:
     value: docker.io/redis
     forcestring: true
   - name: redis.image.tag
-    value: 8.10.2
+    value: 8.10.3
     forcestring: true
