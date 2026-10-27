@@ -319,8 +319,8 @@ in
         table ip nat {
           chain PREROUTING {
             type nat hook prerouting priority dstnat; policy accept;
-            iifname ${vlans.iot.name} ip saddr 10.0.40.0/24 udp dport 53 counter redirect to 53 comment "Redirect IoT UDP DNS"
-            iifname ${vlans.iot.name} ip saddr 10.0.40.0/24 tcp dport 53 counter redirect to 53 comment "Redirect IoT TCP DNS"
+            iifname ${vlans.iot.name} ip saddr 10.0.40.0/24 ip saddr != 10.0.40.3 udp dport 53 counter redirect to 53 comment "Redirect IoT UDP DNS"
+            iifname ${vlans.iot.name} ip saddr 10.0.40.0/24 ip saddr != 10.0.40.3 tcp dport 53 counter redirect to 53 comment "Redirect IoT TCP DNS"
           }
 
           chain POSTROUTING {
