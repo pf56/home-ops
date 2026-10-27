@@ -34,6 +34,7 @@
           }))
           discover-overlay
           firefox
+          krita
           opentofu
           sops
           terminator
