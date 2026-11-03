@@ -271,7 +271,10 @@
             };
 
             gestures = {
-              hot-corners.enable = false;
+              hot-corners.bottom-left = false;
+              hot-corners.bottom-right = false;
+              hot-corners.top-left = false;
+              hot-corners.top-right = false;
             };
 
             layer-rules = [
