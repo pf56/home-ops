@@ -9,6 +9,7 @@
         hash = "sha256-etLG/KInEPqt04ut+OYKthigj4WMOtwa52vliz3ZOcg=";
       };
     });
+    elgato4k-linux = final.callPackage ../packages/elgato4k-linux { };
     nft-dns = final.callPackage ../packages/nft-dns { };
     openscad-honeycomb = final.callPackage ../packages/openscad-honeycomb { };
     openscad-libs = final.callPackage ../packages/openscad-libs { };

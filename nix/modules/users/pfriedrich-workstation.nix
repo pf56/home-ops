@@ -33,6 +33,7 @@
             withVencord = true;
           }))
           discover-overlay
+          elgato4k-linux
           firefox
           krita
           opentofu
