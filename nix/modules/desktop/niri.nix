@@ -7,13 +7,27 @@
   };
 
   den.aspects.niri = {
-    nixos = {
+    nixos = { pkgs, ... }: {
       imports = [
         inputs.niri.nixosModules.niri
         { nixpkgs.overlays = [ inputs.niri.overlays.niri ]; }
       ];
 
       programs.niri.enable = true;
+
+      xdg.portal = {
+        extraPortals = [ (pkgs.callPackage ../../packages/discord-shortcut-portal { }) ];
+        config.niri = {
+          default = [
+            "gnome"
+            "gtk"
+          ];
+          "org.freedesktop.impl.portal.Access" = [ "gtk" ];
+          "org.freedesktop.impl.portal.Notification" = [ "gtk" ];
+          "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
+          "org.freedesktop.impl.portal.GlobalShortcuts" = [ "discord_shortcuts" ];
+        };
+      };
     };
 
     homeManager =
@@ -206,10 +220,35 @@
               "Mod+Return".action.spawn = "alacritty";
               "Mod+D".action.spawn = if noctaliaEnabled then noctalia "panel-toggle launcher" else "fuzzel";
 
-              "Ctrl+F9".action.spawn-sh = "${pkgs.discover-overlay}/bin/discover-overlay --rpc --toggle-mute";
-              "Ctrl+F10".action.spawn-sh = "${pkgs.discover-overlay}/bin/discover-overlay --rpc --toggle-deaf";
-              "Ctrl+F11".action.spawn-sh = "${pkgs.discover-overlay}/bin/discover-overlay --rpc --show";
-              "Ctrl+Shift+F11".action.spawn-sh = "${pkgs.discover-overlay}/bin/discover-overlay --rpc --hide";
+              "Ctrl+F9" = {
+                repeat = false;
+                action.spawn = [
+                  "${pkgs.systemd}/bin/busctl"
+                  "--user"
+                  "call"
+                  "org.freedesktop.impl.portal.desktop.discord_shortcuts"
+                  "/org/freedesktop/portal/desktop"
+                  "org.homeops.DiscordShortcuts"
+                  "Trigger"
+                  "s"
+                  "discord-toggle-mute"
+                ];
+              };
+
+              "Ctrl+F10" = {
+                repeat = false;
+                action.spawn = [
+                  "${pkgs.systemd}/bin/busctl"
+                  "--user"
+                  "call"
+                  "org.freedesktop.impl.portal.desktop.discord_shortcuts"
+                  "/org/freedesktop/portal/desktop"
+                  "org.homeops.DiscordShortcuts"
+                  "Trigger"
+                  "s"
+                  "discord-toggle-deafen"
+                ];
+              };
 
               # match on `[r]` to prevent pkill from killing its own parent shell process
               "Mod+Ctrl+F11".action.spawn-sh = ''
