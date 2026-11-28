@@ -1,0 +1,20 @@
+---
+apiVersion: secrets.infisical.com/v1beta1
+kind: InfisicalStaticSecret
+metadata:
+  name: infisical-paperless-config
+spec:
+  infisicalAuthRef:
+    name: infisical-auth
+    namespace: paperless
+  syncOptions:
+    refreshInterval: 60s
+  sources:
+    - projectSlug: paperless-l3ca
+      environmentSlug: dev
+      secretPath: /paperless
+  targets:
+    - name: paperless-secrets
+      namespace: paperless
+      kind: Secret
+      creationPolicy: Owner

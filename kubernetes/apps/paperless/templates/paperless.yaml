@@ -39,6 +39,11 @@ spec:
             value: "1001"
           - name: USERMAP_GID
             value: "1001"
+          - name: PAPERLESS_SECRET_KEY
+            valueFrom:
+              secretKeyRef:
+                name: paperless-secrets
+                key: PAPERLESS_SECRET_KEY
           - name: PAPERLESS_URL
             value: "https://paperless.internal.paulfriedrich.me"
           - name: PAPERLESS_PORT
