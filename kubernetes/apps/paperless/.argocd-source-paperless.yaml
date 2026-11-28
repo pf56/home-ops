@@ -4,7 +4,7 @@ helm:
     value: ghcr.io/paperless-ngx/paperless-ngx
     forcestring: true
   - name: image.tag
-    value: 2.20.15
+    value: 3.5.1
     forcestring: true
   - name: redis.image.name
     value: docker.io/redis
