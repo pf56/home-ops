@@ -4,5 +4,5 @@ helm:
     value: jellyfin/jellyfin
     forcestring: true
   - name: image.tag
-    value: 10.11.11
+    value: "12.4"
     forcestring: true
