@@ -7,5 +7,5 @@ helm:
     value: quay.io/argoprojlabs/argocd-image-updater
     forcestring: true
   - name: argocd-image-updater.image.tag
-    value: v1.2.4
+    value: v1.5.1
     forcestring: true
