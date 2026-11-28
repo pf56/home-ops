@@ -13,7 +13,7 @@ spec:
       useAnnotations: false
       images:
         - alias: "argocdimageupdater"
-          imageName: "quay.io/argoprojlabs/argocd-image-updater:v1.2.x"
+          imageName: "quay.io/argoprojlabs/argocd-image-updater:v1.5.x"
           manifestTargets:
             helm:
               name: "argocd-image-updater.image.repository"
@@ -27,12 +27,12 @@ spec:
       useAnnotations: false
       images:
         - alias: "radarr"
-          imageName: "lscr.io/linuxserver/radarr:6.3.x"
+          imageName: "lscr.io/linuxserver/radarr:7.0.x"
     - namePattern: "sabnzbd"
       useAnnotations: false
       images:
         - alias: "sabnzbd"
-          imageName: "lscr.io/linuxserver/sabnzbd:5.0.x"
+          imageName: "lscr.io/linuxserver/sabnzbd:5.1.x"
     - namePattern: "continuwuity"
       useAnnotations: false
       images:
@@ -42,17 +42,17 @@ spec:
       useAnnotations: false
       images:
         - alias: "jellyfin"
-          imageName: "jellyfin/jellyfin:10.11.x"
+          imageName: "jellyfin/jellyfin:12.4.x"
     - namePattern: "omada-controller"
       useAnnotations: false
       images:
         - alias: "omadacontroller"
-          imageName: "mbentley/omada-controller:6.2.x"
+          imageName: "mbentley/omada-controller:6.3.x"
     - namePattern: "paperless"
       useAnnotations: false
       images:
         - alias: "paperless"
-          imageName: "ghcr.io/paperless-ngx/paperless-ngx:2.20.x"
+          imageName: "ghcr.io/paperless-ngx/paperless-ngx:3.5.x"
         - alias: "redis"
           imageName: "docker.io/library/redis:8.x"
           manifestTargets:
