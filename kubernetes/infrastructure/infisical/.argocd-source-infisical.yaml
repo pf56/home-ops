@@ -4,5 +4,5 @@ helm:
     value: infisical/kubernetes-operator
     forcestring: true
   - name: secrets-operator.controllerManager.manager.image.tag
-    value: v0.11.21
+    value: v0.11.22
     forcestring: true
