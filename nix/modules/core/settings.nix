@@ -1,7 +1,7 @@
 { lib, den, ... }:
 {
   den.schema.host = {
-    imports = [ den.lib.strict ];
+    isStrict = true;
 
     options.role = lib.mkOption {
       type = lib.types.enum [
