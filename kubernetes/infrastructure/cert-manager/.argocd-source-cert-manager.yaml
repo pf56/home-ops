@@ -10,7 +10,7 @@ helm:
     value: quay.io/jetstack/cert-manager-controller
     forcestring: true
   - name: cert-manager.image.tag
-    value: v1.21.3
+    value: v1.21.4
     forcestring: true
   - name: cert-manager.webhook.image.repository
     value: quay.io/jetstack/cert-manager-webhook
