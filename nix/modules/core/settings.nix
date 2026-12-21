@@ -3,6 +3,11 @@
   den.schema.host = {
     isStrict = true;
 
+    includes = [
+      den.batteries.user-aspects
+      den.batteries.mutual-provider
+    ];
+
     options.role = lib.mkOption {
       type = lib.types.enum [
         "desktop"
@@ -12,10 +17,10 @@
   };
 
   den.schema.user = {
-    imports = [ den.lib.strict ];
+    isStrict = true;
   };
 
   den.schema.home = {
-    imports = [ den.lib.strict ];
+    isStrict = true;
   };
 }
