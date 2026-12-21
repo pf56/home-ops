@@ -21,7 +21,6 @@
           enable = true;
           alsa.enable = true;
           pulse.enable = true;
-          jack.enable = true;
           extraLv2Packages = [ pkgs.lsp-plugins ];
 
           lowLatency = {

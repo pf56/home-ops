@@ -15,6 +15,6 @@
     openscad-libs = final.callPackage ../packages/openscad-libs { };
     openscad-round-anything = final.callPackage ../packages/openscad-round-anything { };
     tailscale-cgnat = final.callPackage ../packages/tailscale-cgnat { };
-    wow-recorder-linuxwayland = final.callPackage ../packages/wow-recorder-linuxwayland { };
+    wow-rustcorder = final.callPackage ../packages/wow-rustcorder { };
   };
 }

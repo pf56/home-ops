@@ -5,7 +5,7 @@
     {
       packages = {
         nft-dns = pkgs.callPackage ../../packages/nft-dns { };
-        wow-recorder-linuxwayland = pkgs.callPackage ../../packages/wow-recorder-linuxwayland { };
+        wow-rustcorder = pkgs.callPackage ../../packages/wow-rustcorder { };
       };
     };
 }

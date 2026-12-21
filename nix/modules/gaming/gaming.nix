@@ -23,7 +23,7 @@
             lsfg-vk-ui
             protonplus
             vkdevicechooser
-            wow-recorder-linuxwayland
+            wow-rustcorder
             wowup-cf
           ]
           ++ (lib.optional (builtins.elem "vfio" config.system.nixos.tags) [ vfio-steam ]);
