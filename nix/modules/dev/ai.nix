@@ -149,6 +149,7 @@
           filesystem = {
             allow = [ "$XDG_DATA_HOME/${piAgentData name}" ] ++ extraPaths;
             read = [ "$HOME/.agents/skills" ];
+            write = [ "$HOME/.pi" ];
             read_file = [ grafanaTokenPath ];
           };
 
@@ -181,6 +182,7 @@
           kubectl
           nono
           openspec
+          pi-acp
           pi-coding-agent
           skills
         ];
