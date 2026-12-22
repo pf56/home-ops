@@ -1,6 +1,6 @@
 dependencies:
 - name: secrets-operator
   repository: https://dl.cloudsmith.io/public/infisical/helm-charts/helm/charts/
-  version: 0.11.19
-digest: sha256:0e11b51c39158e5e871af98e17fd7128a30ed0a9f453a217e3af21d92e003459
-generated: "2026-11-28T17:13:46.496321912+01:00"
+  version: 0.11.22
+digest: sha256:dcd7d5caafb437eaaf33a40548121c89987bd3796fcce8f0287dcd1bf60406ba
+generated: "2026-12-22T20:33:24.910801927+01:00"
