@@ -1,6 +1,13 @@
 { lib, ... }:
 {
   den.aspects.desktop-base = {
+    nixos =
+      { pkgs, ... }:
+      {
+        programs.ydotool.enable = true;
+        networking.networkmanager.enable = true;
+      };
+
     homeManager =
       { pkgs, ... }:
       {
