@@ -107,6 +107,8 @@
               disable_signup_without_invite = true;
               disable_user_create_org = true;
               allow_raw_resources = true;
+              # pangolin doesn't have access to the acme directory on nix
+              enable_acme_cert_sync = false;
             };
           };
         };
