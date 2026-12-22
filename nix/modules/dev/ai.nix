@@ -162,6 +162,7 @@
             ];
 
             set_vars.PI_CODING_AGENT_DIR = "$XDG_DATA_HOME/${piAgentData name}";
+            set_vars.PI_CLIPBOARD_OSC52 = "1";
           };
         };
 
